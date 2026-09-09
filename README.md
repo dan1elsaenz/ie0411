@@ -1,2 +1,2 @@
-# {{REPO_NAME}}
-{{REPO_DESC}}
+# ie0411
+Repositorio para el curso IE0411: Diseño VLSI
