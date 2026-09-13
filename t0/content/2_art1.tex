@@ -1,0 +1,26 @@
+% =============================================================================
+% art1.tex
+% Artículo 1
+% =============================================================================
+
+\section{Artículo 1}
+
+\subsection{Referencia}
+
+\begin{itemize}
+	\item \textbf{Título:} \textit{GPU-accelerated Path-based Timing Analysis}
+	\item \textbf{Autores:} Guo, Guannan; Huang, Tsung-Wei; Lin, Yibo; Wong, Martin
+    \item \textbf{Año:} 2021
+	\item \textbf{Conferencia:} 58th ACM/IEEE Design Automation Conference (DAC)
+	\item \textbf{Enlace:} \href{https://doi.org/10.1109/DAC18074.2021.9586316}{10.1109/DAC18074.2021.9586316}
+\end{itemize}
+
+\subsection{Descripción}
+
+\begin{itemize}
+	\item \textbf{Problema que aborda:} El \textit{Path-Based Analysis} (PBA) reduce el pesimismo \textit{slack} del análisis de timing basado en grafos (GBA), pero es entre $10$ y $1000$ veces más lento.
+	Los algoritmos paralelos existentes están limitados por el paralelismo de CPU y su desempeño se estanca al usar más de unos cuantos núcleos.
+	\item \textbf{Idea o contribución principal:} Un algoritmo de PBA acelerado por GPU que introduce una estructura de datos compacta para explorar caminos críticos, kernels de búsqueda de caminos diseñados para GPU y una estrategia de descomposición de tareas entre CPU y GPU.
+	El resultado es una aceleración de hasta $543$ veces frente al estado del arte, con una exactitud prácticamente igual.
+	\item \textbf{Relación con la etapa del flujo de diseño:} Trabaja directamente sobre el cuello de botella del tiempo de ejecución del PBA, que es uno de los pasos más costosos del análisis de timing.
+\end{itemize}

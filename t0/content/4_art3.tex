@@ -1,0 +1,27 @@
+% =============================================================================
+% art3.tex
+% Artículo 3
+% =============================================================================
+
+\section{Artículo 3}
+
+\subsection{Referencia}
+
+\begin{itemize}
+	\item \textbf{Título:} \textit{INSTA: An Ultra-Fast, Differentiable, Statistical Static Timing Analysis Engine for Industrial Physical Design Applications}
+	\item \textbf{Autores:} Lu, Yi-Chen; Guo, Zhizheng; Kunal, Kishor; Liang, Rongjian; Ren, Haoxing
+	\item \textbf{Año:} 2025 (\textit{Best Paper Award}\footnote{Es el más reconocido pero complejo de los tres seleccionados.})
+	\item \textbf{Conferencia:} 62nd ACM/IEEE Design Automation Conference (DAC)
+	\item \textbf{Enlace:} \href{https://doi.org/10.1109/DAC63849.2025.11132858}{10.1109/DAC63849.2025.11132858}
+\end{itemize}
+
+\subsection{Descripción}
+
+\begin{itemize}
+	\item \textbf{Problema que aborda:} Los motores de análisis de \textit{timing} estático (STA) acelerados por GPU existentes usan modelos de \textit{delay} simplificados y no alcanzan la fidelidad ni el \textit{On-Chip Variation} (OCV) y \textit{Common Path Pessimism Removal} (CPPR) que ofrecen las herramientas comerciales, lo que impide su adopción industrial; tampoco soportan propagación de \textit{timing} diferenciable.
+
+	\item \textbf{Idea o contribución principal:} INSTA se inicializa a partir de una herramienta de \textit{signoff} de referencia y realiza propagación de \textit{timing} estadística, OCV-\textit{aware}, mediante kernels CUDA diferenciables.
+	Alcanza una correlación de $0.999$ con la herramienta comercial en un diseño de $15$ millones de pines en menos de \qty{0.1}{\second} y habilita optimización física guiada por gradientes de \textit{timing} (\textit{gate sizing}, \textit{placement}).
+
+	\item \textbf{Relación con la etapa del flujo de diseño:} Propone un motor de análisis de \textit{timing} de alta fidelidad y bajo tiempo de ejecución que, al ser diferenciable, permite usar el \textit{timing} directamente como señal de optimización en otras etapas del flujo físico.
+\end{itemize}
