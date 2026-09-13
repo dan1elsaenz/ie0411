@@ -1,0 +1,28 @@
+% =============================================================================
+% art2.tex
+% Artículo 2
+% =============================================================================
+
+\section{Artículo 2}
+
+\subsection{Referencia}
+
+\begin{itemize}
+	\item \textbf{Título:} \textit{Restructure-Tolerant Timing Prediction via Multimodal Fusion}
+	\item \textbf{Autores:} Wang, Ziyi; Liu, Siting; Pu, Yuan; Chen, Song; Ho, Tsung-Yi; Yu, Bei
+    \item \textbf{Año:} 2023
+	\item \textbf{Conferencia:} 60th ACM/IEEE Design Automation Conference (DAC)
+	\item \textbf{Enlace:} \href{https://doi.org/10.1109/DAC56929.2023.10247802}{10.1109/DAC56929.2023.10247802}
+\end{itemize}
+
+\subsection{Descripción}
+
+\begin{itemize}
+	\item \textbf{Problema que aborda:} Los predictores de \textit{pre-routing timing} basados en \textit{machine learning} han trabajado con una vista local (\textit{delays} de \textit{net} y de celda) y no consideran el efecto de la optimización de \textit{timing}.
+	Algunas técnicas como el \textit{gate sizing} o el \textit{restructuring} modifican la \textit{netlist}, lo que desvincula las \textit{features} usadas para entrenar el modelo con las de la \textit{netlist} final.
+
+	\item \textbf{Idea o contribución principal:} Un \textit{embedding framework} por \textit{endpoint} que une la información de la \textit{netlist}, (mediante una red neuronal basada en grafos), con información del \textit{layout} (por medio de una red convolucional por \textit{endpoint}) en un flujo \textit{end-to-end}.
+	El modelo predice directamente el \textit{arrival time} global del \textit{endpoint} sin depender de \textit{delays} locales de \textit{net} o celda.
+
+	\item \textbf{Relación con la etapa del flujo de diseño:} Mejora la predicción temprana (antes de \textit{routing}) de métricas de \textit{timing} de \textit{signoff} e incorpora el efecto real de las optimizaciones de \textit{timing} en la predicción, en vez de ignorarlo como hacían los métodos previos.
+\end{itemize}
