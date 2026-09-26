@@ -1,0 +1,1171 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'fpu' contains 3 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : fpu
+Version: X-2025.06-SP1
+Date   : Thu Sep 10 16:12:13 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]
+              (rising edge-triggered flip-flop clocked by gclk)
+  Endpoint: fpu_mul/i_m4stg_frac/out_dff/q_reg[97]
+            (rising edge-triggered flip-flop clocked by gclk)
+  Path Group: gclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu                35000                 saed14rvt_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/CK (SAEDRVT14_FDPQ_V2_6)
+                                                          0.00       0.00 r
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/Q (SAEDRVT14_FDPQ_V2_6)
+                                                          0.01       0.01 f
+  fpu_mul/i_m4stg_frac/co31_dff/q[0] (dff_s_SIZE1_29)     0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/B[0] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.05 f
+  fpu_mul/i_m4stg_frac/add_289/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.07 f
+  fpu_mul/i_m4stg_frac/add_289/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.09 f
+  fpu_mul/i_m4stg_frac/add_289/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.12 f
+  fpu_mul/i_m4stg_frac/add_289/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.14 f
+  fpu_mul/i_m4stg_frac/add_289/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.17 f
+  fpu_mul/i_m4stg_frac/add_289/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.19 f
+  fpu_mul/i_m4stg_frac/add_289/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.21 f
+  fpu_mul/i_m4stg_frac/add_289/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.24 f
+  fpu_mul/i_m4stg_frac/add_289/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.26 f
+  fpu_mul/i_m4stg_frac/add_289/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.28 f
+  fpu_mul/i_m4stg_frac/add_289/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.31 f
+  fpu_mul/i_m4stg_frac/add_289/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.33 f
+  fpu_mul/i_m4stg_frac/add_289/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.35 f
+  fpu_mul/i_m4stg_frac/add_289/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.38 f
+  fpu_mul/i_m4stg_frac/add_289/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.40 f
+  fpu_mul/i_m4stg_frac/add_289/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.42 f
+  fpu_mul/i_m4stg_frac/add_289/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.45 f
+  fpu_mul/i_m4stg_frac/add_289/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.47 f
+  fpu_mul/i_m4stg_frac/add_289/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.49 f
+  fpu_mul/i_m4stg_frac/add_289/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.52 f
+  fpu_mul/i_m4stg_frac/add_289/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.54 f
+  fpu_mul/i_m4stg_frac/add_289/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.57 f
+  fpu_mul/i_m4stg_frac/add_289/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.59 f
+  fpu_mul/i_m4stg_frac/add_289/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.61 f
+  fpu_mul/i_m4stg_frac/add_289/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.64 f
+  fpu_mul/i_m4stg_frac/add_289/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.66 f
+  fpu_mul/i_m4stg_frac/add_289/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.68 f
+  fpu_mul/i_m4stg_frac/add_289/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.71 f
+  fpu_mul/i_m4stg_frac/add_289/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.73 f
+  fpu_mul/i_m4stg_frac/add_289/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.75 f
+  fpu_mul/i_m4stg_frac/add_289/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.78 f
+  fpu_mul/i_m4stg_frac/add_289/SUM[32] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/CI (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.80 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.83 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.85 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.87 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.90 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.92 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.95 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.97 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.99 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.02 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.04 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.06 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.09 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.11 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.13 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.16 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.18 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.20 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.23 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.25 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.28 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.30 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.32 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.35 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.37 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.39 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.42 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.44 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.46 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.49 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.51 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.53 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_32/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.56 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_33/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.58 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_34/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.61 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_35/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.63 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_36/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.65 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_37/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.68 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_38/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.70 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_39/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.72 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_40/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.75 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_41/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.77 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_42/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.79 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_43/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.82 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_44/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.84 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_45/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.86 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_46/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.89 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_47/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.91 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_48/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.94 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_49/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.96 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_50/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.98 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_51/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.01 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_52/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.03 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_53/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.05 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_54/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.08 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_55/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.10 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_56/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.12 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_57/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.15 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_58/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.17 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_59/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.19 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_60/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.22 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_61/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.24 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_62/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.27 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_63/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.29 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_64/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.31 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1/X (SAEDRVT14_EO2_V1_0P75)
+                                                          0.02       2.33 r
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/SUM[65] (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       2.33 r
+  fpu_mul/i_m4stg_frac/U4/X (SAEDRVT14_EO2_0P5)           0.02       2.35 r
+  fpu_mul/i_m4stg_frac/out_dff/din[97] (dff_s_SIZE104)
+                                                          0.00       2.35 r
+  fpu_mul/i_m4stg_frac/out_dff/U3/X (SAEDRVT14_MUX2_1)
+                                                          0.01       2.37 r
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[97]/D (SAEDRVT14_FDP_V2LP_1)
+                                                          0.01       2.37 r
+  data arrival time                                                  2.37
+
+  clock gclk (rise edge)                                  2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[97]/CK (SAEDRVT14_FDP_V2LP_1)
+                                                          0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -2.37
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.38
+
+
+  Startpoint: fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]
+              (rising edge-triggered flip-flop clocked by gclk)
+  Endpoint: fpu_mul/i_m4stg_frac/out_dff/q_reg[96]
+            (rising edge-triggered flip-flop clocked by gclk)
+  Path Group: gclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu                35000                 saed14rvt_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/CK (SAEDRVT14_FDPQ_V2_6)
+                                                          0.00       0.00 r
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/Q (SAEDRVT14_FDPQ_V2_6)
+                                                          0.01       0.01 f
+  fpu_mul/i_m4stg_frac/co31_dff/q[0] (dff_s_SIZE1_29)     0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/B[0] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.05 f
+  fpu_mul/i_m4stg_frac/add_289/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.07 f
+  fpu_mul/i_m4stg_frac/add_289/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.09 f
+  fpu_mul/i_m4stg_frac/add_289/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.12 f
+  fpu_mul/i_m4stg_frac/add_289/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.14 f
+  fpu_mul/i_m4stg_frac/add_289/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.17 f
+  fpu_mul/i_m4stg_frac/add_289/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.19 f
+  fpu_mul/i_m4stg_frac/add_289/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.21 f
+  fpu_mul/i_m4stg_frac/add_289/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.24 f
+  fpu_mul/i_m4stg_frac/add_289/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.26 f
+  fpu_mul/i_m4stg_frac/add_289/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.28 f
+  fpu_mul/i_m4stg_frac/add_289/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.31 f
+  fpu_mul/i_m4stg_frac/add_289/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.33 f
+  fpu_mul/i_m4stg_frac/add_289/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.35 f
+  fpu_mul/i_m4stg_frac/add_289/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.38 f
+  fpu_mul/i_m4stg_frac/add_289/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.40 f
+  fpu_mul/i_m4stg_frac/add_289/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.42 f
+  fpu_mul/i_m4stg_frac/add_289/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.45 f
+  fpu_mul/i_m4stg_frac/add_289/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.47 f
+  fpu_mul/i_m4stg_frac/add_289/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.49 f
+  fpu_mul/i_m4stg_frac/add_289/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.52 f
+  fpu_mul/i_m4stg_frac/add_289/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.54 f
+  fpu_mul/i_m4stg_frac/add_289/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.57 f
+  fpu_mul/i_m4stg_frac/add_289/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.59 f
+  fpu_mul/i_m4stg_frac/add_289/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.61 f
+  fpu_mul/i_m4stg_frac/add_289/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.64 f
+  fpu_mul/i_m4stg_frac/add_289/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.66 f
+  fpu_mul/i_m4stg_frac/add_289/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.68 f
+  fpu_mul/i_m4stg_frac/add_289/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.71 f
+  fpu_mul/i_m4stg_frac/add_289/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.73 f
+  fpu_mul/i_m4stg_frac/add_289/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.75 f
+  fpu_mul/i_m4stg_frac/add_289/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.78 f
+  fpu_mul/i_m4stg_frac/add_289/SUM[32] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/CI (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.80 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.83 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.85 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.87 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.90 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.92 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.95 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.97 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.99 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.02 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.04 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.06 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.09 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.11 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.13 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.16 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.18 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.20 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.23 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.25 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.28 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.30 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.32 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.35 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.37 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.39 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.42 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.44 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.46 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.49 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.51 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.53 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_32/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.56 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_33/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.58 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_34/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.61 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_35/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.63 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_36/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.65 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_37/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.68 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_38/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.70 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_39/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.72 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_40/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.75 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_41/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.77 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_42/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.79 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_43/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.82 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_44/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.84 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_45/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.86 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_46/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.89 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_47/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.91 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_48/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.94 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_49/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.96 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_50/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.98 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_51/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.01 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_52/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.03 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_53/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.05 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_54/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.08 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_55/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.10 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_56/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.12 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_57/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.15 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_58/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.17 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_59/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.19 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_60/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.22 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_61/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.24 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_62/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.27 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_63/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.29 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_64/S (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       2.32 r
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/SUM[64] (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       2.32 r
+  fpu_mul/i_m4stg_frac/out_dff/din[96] (dff_s_SIZE104)
+                                                          0.00       2.32 r
+  fpu_mul/i_m4stg_frac/out_dff/U54/X (SAEDRVT14_AO22_0P5)
+                                                          0.02       2.33 r
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[96]/D (SAEDRVT14_FDP_V2LP_1)
+                                                          0.01       2.34 r
+  data arrival time                                                  2.34
+
+  clock gclk (rise edge)                                  2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[96]/CK (SAEDRVT14_FDP_V2LP_1)
+                                                          0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -2.34
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.35
+
+
+  Startpoint: fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]
+              (rising edge-triggered flip-flop clocked by gclk)
+  Endpoint: fpu_mul/i_m4stg_frac/out_dff/q_reg[95]
+            (rising edge-triggered flip-flop clocked by gclk)
+  Path Group: gclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu                35000                 saed14rvt_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/CK (SAEDRVT14_FDPQ_V2_6)
+                                                          0.00       0.00 r
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/Q (SAEDRVT14_FDPQ_V2_6)
+                                                          0.01       0.01 f
+  fpu_mul/i_m4stg_frac/co31_dff/q[0] (dff_s_SIZE1_29)     0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/B[0] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.05 f
+  fpu_mul/i_m4stg_frac/add_289/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.07 f
+  fpu_mul/i_m4stg_frac/add_289/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.09 f
+  fpu_mul/i_m4stg_frac/add_289/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.12 f
+  fpu_mul/i_m4stg_frac/add_289/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.14 f
+  fpu_mul/i_m4stg_frac/add_289/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.17 f
+  fpu_mul/i_m4stg_frac/add_289/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.19 f
+  fpu_mul/i_m4stg_frac/add_289/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.21 f
+  fpu_mul/i_m4stg_frac/add_289/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.24 f
+  fpu_mul/i_m4stg_frac/add_289/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.26 f
+  fpu_mul/i_m4stg_frac/add_289/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.28 f
+  fpu_mul/i_m4stg_frac/add_289/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.31 f
+  fpu_mul/i_m4stg_frac/add_289/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.33 f
+  fpu_mul/i_m4stg_frac/add_289/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.35 f
+  fpu_mul/i_m4stg_frac/add_289/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.38 f
+  fpu_mul/i_m4stg_frac/add_289/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.40 f
+  fpu_mul/i_m4stg_frac/add_289/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.42 f
+  fpu_mul/i_m4stg_frac/add_289/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.45 f
+  fpu_mul/i_m4stg_frac/add_289/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.47 f
+  fpu_mul/i_m4stg_frac/add_289/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.49 f
+  fpu_mul/i_m4stg_frac/add_289/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.52 f
+  fpu_mul/i_m4stg_frac/add_289/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.54 f
+  fpu_mul/i_m4stg_frac/add_289/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.57 f
+  fpu_mul/i_m4stg_frac/add_289/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.59 f
+  fpu_mul/i_m4stg_frac/add_289/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.61 f
+  fpu_mul/i_m4stg_frac/add_289/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.64 f
+  fpu_mul/i_m4stg_frac/add_289/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.66 f
+  fpu_mul/i_m4stg_frac/add_289/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.68 f
+  fpu_mul/i_m4stg_frac/add_289/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.71 f
+  fpu_mul/i_m4stg_frac/add_289/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.73 f
+  fpu_mul/i_m4stg_frac/add_289/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.75 f
+  fpu_mul/i_m4stg_frac/add_289/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.78 f
+  fpu_mul/i_m4stg_frac/add_289/SUM[32] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/CI (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.80 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.83 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.85 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.87 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.90 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.92 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.95 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.97 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.99 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.02 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.04 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.06 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.09 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.11 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.13 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.16 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.18 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.20 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.23 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.25 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.28 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.30 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.32 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.35 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.37 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.39 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.42 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.44 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.46 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.49 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.51 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.53 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_32/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.56 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_33/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.58 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_34/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.61 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_35/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.63 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_36/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.65 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_37/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.68 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_38/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.70 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_39/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.72 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_40/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.75 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_41/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.77 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_42/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.79 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_43/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.82 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_44/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.84 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_45/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.86 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_46/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.89 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_47/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.91 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_48/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.94 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_49/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.96 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_50/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.98 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_51/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.01 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_52/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.03 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_53/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.05 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_54/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.08 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_55/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.10 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_56/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.12 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_57/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.15 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_58/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.17 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_59/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.19 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_60/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.22 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_61/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.24 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_62/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.27 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_63/S (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       2.29 r
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/SUM[63] (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       2.29 r
+  fpu_mul/i_m4stg_frac/out_dff/din[95] (dff_s_SIZE104)
+                                                          0.00       2.29 r
+  fpu_mul/i_m4stg_frac/out_dff/U55/X (SAEDRVT14_AO22_0P5)
+                                                          0.02       2.31 r
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[95]/D (SAEDRVT14_FDP_V2LP_1)
+                                                          0.01       2.31 r
+  data arrival time                                                  2.31
+
+  clock gclk (rise edge)                                  2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[95]/CK (SAEDRVT14_FDP_V2LP_1)
+                                                          0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -2.31
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.32
+
+
+  Startpoint: fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]
+              (rising edge-triggered flip-flop clocked by gclk)
+  Endpoint: fpu_mul/i_m4stg_frac/out_dff/q_reg[94]
+            (rising edge-triggered flip-flop clocked by gclk)
+  Path Group: gclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu                35000                 saed14rvt_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/CK (SAEDRVT14_FDPQ_V2_6)
+                                                          0.00       0.00 r
+  fpu_mul/i_m4stg_frac/co31_dff/q_reg[0]/Q (SAEDRVT14_FDPQ_V2_6)
+                                                          0.01       0.01 f
+  fpu_mul/i_m4stg_frac/co31_dff/q[0] (dff_s_SIZE1_29)     0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/B[0] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.01 f
+  fpu_mul/i_m4stg_frac/add_289/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.05 f
+  fpu_mul/i_m4stg_frac/add_289/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.07 f
+  fpu_mul/i_m4stg_frac/add_289/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.09 f
+  fpu_mul/i_m4stg_frac/add_289/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.12 f
+  fpu_mul/i_m4stg_frac/add_289/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.14 f
+  fpu_mul/i_m4stg_frac/add_289/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.17 f
+  fpu_mul/i_m4stg_frac/add_289/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.19 f
+  fpu_mul/i_m4stg_frac/add_289/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.21 f
+  fpu_mul/i_m4stg_frac/add_289/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.24 f
+  fpu_mul/i_m4stg_frac/add_289/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.26 f
+  fpu_mul/i_m4stg_frac/add_289/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.28 f
+  fpu_mul/i_m4stg_frac/add_289/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.31 f
+  fpu_mul/i_m4stg_frac/add_289/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.33 f
+  fpu_mul/i_m4stg_frac/add_289/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.35 f
+  fpu_mul/i_m4stg_frac/add_289/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.38 f
+  fpu_mul/i_m4stg_frac/add_289/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.40 f
+  fpu_mul/i_m4stg_frac/add_289/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.42 f
+  fpu_mul/i_m4stg_frac/add_289/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.45 f
+  fpu_mul/i_m4stg_frac/add_289/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.47 f
+  fpu_mul/i_m4stg_frac/add_289/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.49 f
+  fpu_mul/i_m4stg_frac/add_289/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.52 f
+  fpu_mul/i_m4stg_frac/add_289/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.54 f
+  fpu_mul/i_m4stg_frac/add_289/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.57 f
+  fpu_mul/i_m4stg_frac/add_289/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.59 f
+  fpu_mul/i_m4stg_frac/add_289/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.61 f
+  fpu_mul/i_m4stg_frac/add_289/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.64 f
+  fpu_mul/i_m4stg_frac/add_289/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.66 f
+  fpu_mul/i_m4stg_frac/add_289/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.68 f
+  fpu_mul/i_m4stg_frac/add_289/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.71 f
+  fpu_mul/i_m4stg_frac/add_289/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.73 f
+  fpu_mul/i_m4stg_frac/add_289/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.75 f
+  fpu_mul/i_m4stg_frac/add_289/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.78 f
+  fpu_mul/i_m4stg_frac/add_289/SUM[32] (mul64_DW01_add_2_DW01_add_19)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/CI (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       0.78 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_0/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       0.80 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_1/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.83 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_2/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.85 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_3/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.87 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_4/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.90 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_5/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.92 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_6/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.95 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_7/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.97 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_8/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       0.99 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_9/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.02 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_10/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.04 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_11/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.06 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_12/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.09 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_13/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.11 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_14/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.13 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_15/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.16 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_16/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.18 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_17/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.20 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_18/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.23 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_19/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.25 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_20/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.28 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_21/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.30 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_22/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.32 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_23/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.35 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_24/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.37 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_25/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.39 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_26/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.42 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_27/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.44 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_28/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.46 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_29/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.49 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_30/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.51 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_31/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.53 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_32/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.56 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_33/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.58 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_34/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.61 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_35/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.63 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_36/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.65 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_37/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.68 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_38/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.70 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_39/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.72 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_40/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.75 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_41/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.77 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_42/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.79 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_43/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.82 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_44/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.84 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_45/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.86 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_46/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.89 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_47/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.91 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_48/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.94 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_49/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.96 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_50/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       1.98 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_51/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.01 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_52/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.03 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_53/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.05 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_54/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.08 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_55/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.10 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_56/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.12 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_57/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.15 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_58/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.17 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_59/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.19 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_60/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.22 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_61/CO (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.02       2.24 f
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/U1_62/S (SAEDRVT14_ADDF_V2_0P5)
+                                                          0.03       2.27 r
+  fpu_mul/i_m4stg_frac/add_1_root_add_293_2/SUM[62] (mul64_DW01_add_1_DW01_add_18)
+                                                          0.00       2.27 r
+  fpu_mul/i_m4stg_frac/out_dff/din[94] (dff_s_SIZE104)
+                                                          0.00       2.27 r
+  fpu_mul/i_m4stg_frac/out_dff/U56/X (SAEDRVT14_AO22_0P5)
+                                                          0.02       2.29 r
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[94]/D (SAEDRVT14_FDP_V2LP_1)
+                                                          0.01       2.29 r
+  data arrival time                                                  2.29
+
+  clock gclk (rise edge)                                  2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  fpu_mul/i_m4stg_frac/out_dff/q_reg[94]/CK (SAEDRVT14_FDP_V2LP_1)
+                                                          0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -2.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.30
+
+
+  Startpoint: fpu_add/fpu_add_frac_dp/i_a3stg_frac2/q_reg[0]
+              (rising edge-triggered flip-flop clocked by gclk)
+  Endpoint: fpu_add/fpu_add_frac_dp/i_a4stg_rnd_frac_pre1/q_reg[3]
+            (rising edge-triggered flip-flop clocked by gclk)
+  Path Group: gclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu                35000                 saed14rvt_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  fpu_add/fpu_add_frac_dp/i_a3stg_frac2/q_reg[0]/CK (SAEDRVT14_FDP_V2_1)
+                                                          0.00 #     0.00 r
+  fpu_add/fpu_add_frac_dp/i_a3stg_frac2/q_reg[0]/Q (SAEDRVT14_FDP_V2_1)
+                                                          0.02       0.02 f
+  fpu_add/fpu_add_frac_dp/i_a3stg_frac2/q[0] (dff_s_SIZE64_5)
+                                                          0.00       0.02 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/B[0] (fpu_add_frac_dp_DW01_add_1_DW01_add_11)
+                                                          0.00       0.02 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_0/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.05       0.07 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_1/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.10 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_2/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.14 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.17 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.20 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.23 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.26 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.30 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.33 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.36 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.39 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.42 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.46 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.49 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.52 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.55 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.58 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.62 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.65 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.68 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.71 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.74 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.78 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.81 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.84 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.87 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.90 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.94 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_28/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       0.97 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_29/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.00 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_30/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.03 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_31/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.06 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_32/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.09 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_33/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.13 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_34/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.16 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_35/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.19 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_36/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.22 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_37/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.25 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_38/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.29 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_39/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.32 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_40/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.35 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_41/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.38 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_42/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.41 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_43/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.45 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_44/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.48 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_45/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.51 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_46/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.54 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_47/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.57 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_48/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.61 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_49/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.64 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_50/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.67 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_51/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.70 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_52/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.73 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_53/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.77 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_54/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.80 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_55/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.83 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_56/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.86 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_57/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.89 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_58/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.92 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_59/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.96 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_60/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       1.99 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_61/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.02 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_62/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.05 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/U1_63/X (SAEDRVT14_EO3_1)
+                                                          0.04       2.09 f
+  fpu_add/fpu_add_frac_dp/add_1_root_add_765_2/SUM[63] (fpu_add_frac_dp_DW01_add_1_DW01_add_11)
+                                                          0.00       2.09 f
+  fpu_add/fpu_add_frac_dp/U8/X (SAEDRVT14_INV_S_0P75)     0.01       2.10 r
+  fpu_add/fpu_add_frac_dp/U9/X (SAEDRVT14_AN3_2)          0.02       2.13 r
+  fpu_add/fpu_add_frac_dp/U403/X (SAEDRVT14_NR3B_U_0P5)
+                                                          0.03       2.15 r
+  fpu_add/fpu_add_frac_dp/U171/X (SAEDRVT14_INV_1)        0.02       2.17 f
+  fpu_add/fpu_add_frac_dp/U111/X (SAEDRVT14_BUF_S_1)      0.03       2.21 f
+  fpu_add/fpu_add_frac_dp/U94/X (SAEDRVT14_BUF_S_1)       0.03       2.23 f
+  fpu_add/fpu_add_frac_dp/U1546/X (SAEDRVT14_NR2_MM_1)
+                                                          0.03       2.26 r
+  fpu_add/fpu_add_frac_dp/i_a4stg_rnd_frac_pre1/din[3] (dff_s_SIZE64_4)
+                                                          0.00       2.26 r
+  fpu_add/fpu_add_frac_dp/i_a4stg_rnd_frac_pre1/U27/X (SAEDRVT14_AO22_1)
+                                                          0.02       2.28 r
+  fpu_add/fpu_add_frac_dp/i_a4stg_rnd_frac_pre1/q_reg[3]/D (SAEDRVT14_FDP_V2_1)
+                                                          0.01       2.29 r
+  data arrival time                                                  2.29
+
+  clock gclk (rise edge)                                  2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  fpu_add/fpu_add_frac_dp/i_a4stg_rnd_frac_pre1/q_reg[3]/CK (SAEDRVT14_FDP_V2_1)
+                                                          0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -2.29
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.30
+
+
+1

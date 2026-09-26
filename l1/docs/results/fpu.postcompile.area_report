@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : fpu
+Version: X-2025.06-SP1
+Date   : Thu Sep 10 16:12:13 2026
+****************************************
+
+Library(s) Used:
+
+    saed14rvt_tt0p8v25c (File: /share/synopsys/libs/ie0411/nldm/saed14rvt_tt0p8v25c.db)
+
+Number of ports:                        59510
+Number of nets:                        100250
+Number of cells:                        49215
+Number of combinational cells:          38090
+Number of sequential cells:              7554
+Number of macros/black boxes:               0
+Number of buf/inv:                      12130
+Number of references:                      11
+
+Combinational area:              13896.400931
+Buf/Inv area:                     2457.140400
+Noncombinational area:            6223.103872
+Macro/Black Box area:                0.000000
+Net Interconnect area:           44263.185771
+
+Total cell area:                 20119.504803
+Total area:                      64382.690574
+1
