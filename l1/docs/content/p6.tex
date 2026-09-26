@@ -1,0 +1,18 @@
+% =============================================================================
+% p6.tex
+% Retroalimentación
+% =============================================================================
+
+\section{Retroalimentación}
+
+\inciso{
+  Incluya comentarios sobre cómo se podría mejorar la guía actual del laboratorio.
+}
+
+\begin{itemize}
+  \item En la sección donde se pide capturar las primeras $5$ celdas de la trayectoria crítica, la guía no aclara que esto se logra dando clic directamente sobre el pin de interés (específicamente para este paso, porque se mencionó anteriormente).
+  Sería de ayuda aclarar explícitamente el mecanismo de expansión por pin en este punto, o bien indicar el comando TCL correspondiente como alternativa.
+
+  \item Dado que las preguntas sobre \texttt{get\_attribute} y \texttt{report\_timing -to} dependen del carné de cada estudiante, algunos bits consultados (como ocurrió en nuestro caso) no tienen ninguna trayectoria de temporización asociada (\texttt{No paths}).
+  La guía podría advertir que este es un resultado válido y no un error de ejecución, para evitar que el estudiante piense que cometió un error en el comando.
+\end{itemize}

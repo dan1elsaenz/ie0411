@@ -1,0 +1,35 @@
+% =============================================================================
+% p5.tex
+% Análisis de Potencia
+% =============================================================================
+
+\section{Análisis de Potencia}
+
+\inciso{
+  Utilice el comando \texttt{report\_power} para obtener un análisis del consumo de potencia del circuito e incluya el reporte obtenido.
+}
+
+\lstinputlisting[
+  firstline=1, lastline=61,
+  caption={Reporte de potencia del diseño.},
+  label={lst:report-power}
+]{results/fpu.postcompile.power_report}
+
+En el Código \ref{lst:report-power} se observa que la potencia dinámica total es de \SI{130.4612}{\milli\watt}, compuesta casi en su totalidad por la potencia de conmutación (\SI{129.4417}{\milli\watt}, \SI{99}{\percent} del total dinámico), mientras que la potencia interna aporta apenas \SI{1.0195}{\milli\watt} (\SI{1}{\percent}).
+Asimismo, como se espera, la potencia de fuga es considerablemente menor, con un valor de \SI{8.2377}{\micro\watt}.
+
+Al desglosar por grupo de celdas, la red de reloj (\texttt{clock\_network}) concentra el \SI{99.87}{\percent} del consumo total del diseño.
+Esto es consistente con el hecho de que el reloj conmuta en cada ciclo ($\alpha$ máximo) y debe distribuirse a todas las celdas secuenciales a través de una red de buffers, por lo que domina tanto la potencia interna como la de conmutación del diseño.
+Los grupos combinacional, secuencial y de registros aportan menos del \SI{0.15}{\percent} del consumo total.
+
+\inciso{
+  Design Compiler reporta tres tipos de potencia: interna, de conmutación y de fuga. Investigue y explique las definiciones de la potencia interna y de la potencia de conmutación.
+}
+
+\begin{itemize}
+  \item \textbf{Potencia interna (\textit{internal power})}: Es la potencia disipada dentro de una celda debido a dos fenómenos que ocurren durante una transición de nivel lógico: la carga y descarga de las capacitancias parásitas internas de la celda y la corriente de cortocircuito que pasa entre la alimentación y tierra cuando tanto la red de transistores pMOS como la nMOS quedan parcialmente activas durante la conmutación \cite{synopsys_liberty_2017}.
+  La librería estándar caracteriza esta potencia mediante tablas que dependen del tiempo de transición de la señal de entrada.
+
+  \item \textbf{Potencia de conmutación (\textit{switching power})}: Es la potencia dinámica requerida para cargar y descargar la capacitancia de carga externa de una celda; es decir, la capacitancia de las interconexiones y de \textit{fan-out} \cite{synopsys_liberty_2017}.
+  Se estima mediante la expresión $P_{\text{switch}} = \alpha C_L V_{DD}^2 f$, donde $\alpha$ es el factor de actividad de conmutación, $C_L$ la capacitancia de carga, $V_{DD}$ la tensión de alimentación y $f$ la frecuencia de reloj.
+\end{itemize}
