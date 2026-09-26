@@ -1,0 +1,53 @@
+% =============================================================================
+% main.tex
+% =============================================================================
+
+\documentclass[12pt,letterpaper]{reporte}
+
+% Configuración
+\input{config/preamble}
+
+% Referencias bibliográficas
+\addbibresource{references.bib}
+
+% Información
+\courseinitials{IE-0411}
+\coursename{Diseño VLSI}
+\coursegroup{1}
+\faculty{Escuela de Ingeniería Eléctrica}
+\university{Universidad de Costa Rica}
+\addprofessor{Ing. Erick Carvajal Barboza, Ph.D.}
+\title{Laboratorio 1}
+\subtitle{Síntesis lógica}
+\DTMsavedate{deadline}{2026-09-25}
+
+% Autores
+\addauthor{Daniel Sáenz Obando}{C37099}{daniel.saenzobando@ucr.ac.cr}
+\addauthor{Brandon Jiménez Campos}{C33972}{brandon.jimenezcampos@ucr.ac.cr}
+
+%%
+% Inicio del documento
+%%
+\begin{document}
+
+% Portada
+\maketitle
+\newpage
+
+% Tabla de contenidos
+\tableofcontents
+\newpage
+
+% Contenidos
+\input{content/p1}
+\input{content/p2}
+\input{content/p3}
+\input{content/p4}
+\input{content/p5}
+\input{content/p6}
+\newpage
+
+\section{Referencias}
+\printbibliography[heading=none]
+
+\end{document}

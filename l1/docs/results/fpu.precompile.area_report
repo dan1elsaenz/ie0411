@@ -1,0 +1,33 @@
+ 
+****************************************
+Report : area
+Design : fpu
+Version: X-2025.06-SP1
+Date   : Thu Sep 10 16:10:20 2026
+****************************************
+
+Library(s) Used:
+
+    gtech (File: /share/synopsys/tools/syn/X-2025.06-SP1/libraries/syn/gtech.db)
+    saed14rvt_tt0p8v25c (File: /share/synopsys/libs/ie0411/nldm/saed14rvt_tt0p8v25c.db)
+
+Number of ports:                        64632
+Number of nets:                        125356
+Number of cells:                        63602
+Number of combinational cells:          49771
+Number of sequential cells:              9497
+Number of macros/black boxes:               0
+Number of buf/inv:                      11846
+Number of references:                       9
+
+Combinational area:                  5.505600
+Buf/Inv area:                        0.000000
+Noncombinational area:               4.617600
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                    10.123200
+Total area:                 undefined
+
+Information: This design contains unmapped logic. (RPT-7)
+1
