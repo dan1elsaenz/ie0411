@@ -1,2 +1,33 @@
-# ie0411
-Repositorio para el curso IE0411: Diseño VLSI
+# IE0411 — Diseño VLSI
+
+Repositorio para el curso IE0411: Diseño VLSI de la Escuela de Ingeniería Eléctrica, Universidad de Costa Rica.
+
+> - **Estudiante:** Daniel Sáenz Obando
+> - **Profesor:** Erick Carvajal Barboza, PhD.
+> - **Ciclo:** II–2026
+
+## Descripción
+
+Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digitales: síntesis lógica, análisis estático de temporización (STA), diseño físico (floorplanning, placement, CTS, routing) y verificación, usando herramientas de nivel industrial de Synopsys (Design Compiler, IC Compiler II).
+
+## Estructura del repositorio
+
+| Carpeta    | Contenido                              |
+| ---------- | -------------------------------------- |
+| [`t0`](t0) | Propuesta de artículo de investigación |
+| [`l1`](l1) | Laboratorio 1 — Síntesis lógica        |
+
+## Entregas
+
+### [`t0`](t0) — Propuesta de artículo de investigación
+
+- **Descripción:** Revisión y propuesta de artículo de investigación a partir de tres _papers_ sobre análisis de timing (STA).
+
+### [`l1`](l1) — Laboratorio 1: Síntesis lógica
+
+- **Descripción:** Síntesis lógica de una unidad de punto flotante con Synopsys Design Compiler con la librería `saed14rvt_tt0p8v25c`. Incluye análisis de área, timing y potencia antes y después de la compilación.
+- **Herramientas:** Synopsys Design Compiler.
+
+## Licencia
+
+[MIT](LICENSE).
