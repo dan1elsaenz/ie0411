@@ -1,5 +1,8 @@
 # out dir for LaTeX compilation
 out/
 
+# PDF files
+*.pdf
+
 # MacOS .DS_Store
 .DS_Store
