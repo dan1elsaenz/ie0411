@@ -1,0 +1,49 @@
+% =============================================================================©
+% p1.tex
+% Comandos de Design Compiler y TCL
+% =============================================================================
+
+\section{Iniciando DC Compiler}
+
+\inciso{
+  Utilizando las entradas de manual de Design Compiler (comando \texttt{man}), explique en sus propias palabras la función de los siguientes comandos: \texttt{analyze}, \texttt{elaborate}, \texttt{compile}, \texttt{report\_timing}, \texttt{report\_area} y \texttt{write\_file}.
+}
+
+\begin{itemize}
+  \item \textbf{\texttt{analyze}}: Traduce los archivos fuente de descripción de hardware (Verilog/ SystemVerilog o VHDL) a un formato intermedio y los almacena en la librería de trabajo indicada.
+  Este formato queda listo para ser elaborado posteriormente (con el comando \texttt{elaborate}).
+
+  \item \textbf{\texttt{elaborate}}: Construye el diseño a partir del formato intermedio generado por \texttt{analyze}; es decir, arma un módulo de Verilog (o una arquitectura de VHDL, según el HDL).
+  En este paso se resuelven los parámetros del diseño.
+
+  \item \textbf{\texttt{compile}}: Realiza la síntesis y optimización lógica y a nivel de compuertas del diseño actual.
+  Con esto, lo transforma en una red de celdas tomadas de la librería tecnológica especificada.
+  El proceso de optimización está gobernado por restricciones de diseño (por ejemplo, máxima transición, máximo \textit{fanout} o máxima capacitancia) y por restricciones de optimización (como área o retardo máximos), dando prioridad al cumplimiento de las primeras sobre las segundas.
+
+  \item \textbf{\texttt{report\_timing}}: Genera un reporte con la información de temporización del diseño en cuestión.
+  En este se muestra la ruta con peor \textit{slack}; es decir, la más crítica en cada grupo de reloj.
+  En el reporte se muestra punto a punto, el retardo incremental y acumulado desde el \textit{startpoint} hasta el \textit{endpoint} de la trayectoria, así como el tiempo de llegada de los datos, el tiempo requerido y el \textit{slack} resultante, que indica si la restricción de temporización se cumple (MET) o no (VIOLATED).
+
+  \item \textbf{\texttt{report\_area}}: Muestra las estadísticas de área.
+  Este abarca tanto el área combinacional, la no combinacional y el total.
+  También indica el número de celdas combinacionales, secuenciales y de macros del diseño.
+
+  \item \textbf{\texttt{write\_file}}: Guarda en un archivo, la netlist o el esquemático del diseño que se encuentra actualmente en memoria, según el formato de salida seleccionado.
+  Dado que los cambios no se guardan automáticamente es necesario usarlo para guardar modificaciones.
+\end{itemize}
+
+\inciso{
+  Explique en sus propias palabras la función de los siguientes comandos nativos del lenguaje TCL: \texttt{set}, \texttt{foreach} y \texttt{source}.
+}
+
+\begin{itemize}
+  \item \textbf{\texttt{set}}: Sirve para leer y escribir variables.
+  Precisamente, devuelve el valor de la variable indicada y si se le pasa un valor, lo asigna a dicha variable (se crea si no existe).
+  También puede operar sobre elementos de un arreglo cuando el nombre de la variable incluye un índice entre paréntesis.
+
+  \item \textbf{\texttt{foreach}}: Es la estructura de control para recorrer una lista.
+  En cada iteración asigna a la variable el siguiente elemento de la lista y ejecuta el bloque de instrucciones correspondiente.
+
+  \item \textbf{\texttt{source}}: Lee el contenido de un archivo y lo evalúa como un script de TCL.
+  El resultado de \texttt{source} corresponde al del último comando ejecutado en el archivo, así como que propaga errores en caso de que ocurran.
+\end{itemize}

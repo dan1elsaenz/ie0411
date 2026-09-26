@@ -1,0 +1,75 @@
+% =============================================================================
+% p2.tex
+% Análisis Pre-Compilación
+% =============================================================================
+
+\section{Análisis Pre-Compilación}
+
+\inciso{
+  Escoja una celda del diseño e incluya su diagrama esquemático, así como algunos niveles lógicos hacia adelante (desde las salidas) y hacia atrás (hacia las entradas) de la celda seleccionada.
+}
+
+La celda seleccionada fue \texttt{i\_add\_nv\_out}, un \textit{flip-flop} tipo \texttt{dffe\_s\_SIZE1} dentro del bloque \texttt{fpu\_add}.
+La Figura \ref{fig:2a-celda} muestra dicha celda de forma aislada, con sus puertos de entrada (\texttt{din[0]}, \texttt{en}, \texttt{clk}, \texttt{se}, \texttt{si[0]}) y de salida (\texttt{q[0]}, \texttt{so[0]}).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{images/2a_1.png}
+  \caption{Celda seleccionada \texttt{i\_add\_nv\_out}.}
+  \label{fig:2a-celda}
+\end{figure}
+
+En la Figura \ref{fig:2a-full} se muestra dicha celda en el centro, junto con algunos niveles lógicos hacia atrás (hacia sus entradas) y hacia adelante (hacia sus salidas).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{images/2a_full.png}
+  \caption{Celda seleccionada \texttt{i\_add\_nv\_out} (\texttt{dffe\_s\_SIZE1}), junto con niveles lógicos hacia atrás y hacia adelante.}
+  \label{fig:2a-full}
+\end{figure}
+
+Hacia atrás (entradas), un nivel lógico antes de la celda se encuentra el registro \texttt{q\_reg[0]} (\texttt{**SEQGEN**}), cuya salida \texttt{Q} alimenta directamente la entrada \texttt{din[0]} de la celda seleccionada.
+Hacia adelante (salidas), la señal \texttt{q[0]} pasa primero por la señal \texttt{add\_exc\_out[4]} y luego alimenta la entrada de una compuerta AND (\texttt{C869}).
+
+\inciso{
+  ¿Cuántas celdas tiene en total el netlist que se tiene en este momento?
+  }
+  
+De acuerdo con el reporte de área, presentado en el Código \ref{lst:precompile-area-report}, el diseño cuenta con un total de $63602$ celdas, de las cuales $49771$ corresponden a lógica combinacional, $9497$ a elementos secuenciales y finalmente $4334$ corresponden a lógica genérica sin mapear.
+
+\lstinputlisting[
+  firstline=2, lastline=32,
+  caption={Reporte de área de la etapa de precompilación.},
+  label={lst:precompile-area-report}
+]{results/fpu.precompile.area_report}
+
+\inciso{
+  ¿Qué porcentaje de dichas celdas son secuenciales?
+}
+
+Tal como se mencionó anteriormente, en el Código \ref{lst:precompile-area-report}, se encuentra tanto la cantidad total de celdas, como la cantidad de celdas secuenciales, por lo que el porcentaje de las celdas secuenciales es:
+\begin{equation}
+    \frac{9497}{63602}\cdot 100 =14.93\%
+    \label{eq:porcentaje_secuenciales}
+\end{equation}
+
+\inciso{
+  ¿Cuál es la trayectoria más crítica en el análisis de temporización máxima? ¿Corresponde este resultado a un resultado fiable?
+}
+
+En el script de síntesis se utiliza el comando \texttt{report\_timing} con la bandera \texttt{-max\_paths 5}, indicándole a la herramienta que recolecte y despliegue las 5 trayectorias más críticas del diseño.
+En el reporte de timing, todas estas trayectorias arrojaron un \textit{slack} de \num{0.00} (el cual cumple justo en el límite).
+La trayectoria más crítica reportada inicia en el puerto de entrada \texttt{global\_shift\_enable} y finaliza en el \texttt{fpu\_div/fpu\_div\_exp\_dp/ckbuf\_div\_exp\_dp/clken\_reg}.\\
+\indent Este resultado no es fiable, esto se debe a que el reporte de timing se obtuvo en una etapa donde el diseño solo está elaborado con celdas genéricas de tecnología (\texttt{GTECH\_*}, \texttt{SEQGEN}) y todavía no se ha ejecutado el comando \texttt{compile}.
+Al no existir un mapeo contra la biblioteca física de celdas estándar, la herramienta no cuenta con retardos reales asociados a compuertas o interconexiones; esto se hace evidente al observar que prácticamente todos los incrementos de retardo, \texttt{Incr}, a lo largo del camino son \num{0.00} y el único aporte considerado proviene del retardo de entrada externo (\SI{1.00}{\nano\second}).
+Por lo que no es fiable porque estos valores no representan el comportamiento temporal real del circuito sintetizado.
+
+\inciso{
+  Repita el análisis anterior para el análisis de temporización mínima.
+}
+
+En el script de síntesis se utiliza el comando \texttt{report\_timing} con la bandera \texttt{-delay\_type min}, indicándole a la herramienta que evalúe las trayectorias bajo la condición de retardo mínimo (\textit{hold}).
+En el reporte de timing, la trayectoria más crítica (la de menor \textit{slack}) arrojó un valor de \num{0.00} (el cual cumple justo en el límite), iniciando en el registro \texttt{fpu\_in/fpu\_in\_dp/i\_fp\_op\_in/q\_reg[1]} y finalizando en el registro \texttt{fpu\_add/fpu\_add\_ctl/i\_a1stg\_dblop/q\_reg[0]}.\\
+\indent El resultado no es fiable, al igual que en el caso anterior, esto se debe a que el reporte de timing se obtuvo en una etapa donde el diseño solo está elaborado con celdas genéricas de tecnología y todavía no se ha ejecutado el comando \texttt{compile}.
+Al no existir un mapeo contra la biblioteca física de celdas estándar, las compuertas carecen de retardo incremental (\texttt{Incr} = \num{0.00}), a diferencia de un circuito integrado real donde cualquier elemento lógico o \textit{flip-flop} introduce tiempos finitos de propagación.
+Además, no se tienen definidos los tiempos de \textit{hold} de la tecnología (asumiéndose idealmente en cero) y no se contempla el \textit{clock skew} del circuito físico.

@@ -1,0 +1,45 @@
+% =============================================================================
+% p3.tex
+% Análisis Post-Compilación
+% =============================================================================
+
+\section{Análisis Post-Compilación}
+
+\inciso{
+  Realice un análisis de cada uno de los reportes de post-compilación:
+  \begin{itemize}
+      \item \texttt{fpu.postcompile.area\_report},
+      \item \texttt{fpu.postcompile.max\_timing\_report}, 
+      \item \texttt{fpu.postcompile.min\_timing\_report}, 
+      \item \texttt{fpu.postcompile.gate.v}, 
+  \end{itemize}
+  donde contraste las principales diferencias observadas frente a los reportes de pre-compilación.
+}
+
+\begin{itemize}
+    \item \textbf{Reporte de área}: 
+    Al comparar este reporte con el de pre-compilación, se observa una reducción notable en la cantidad total de celdas, pues disminuyó de \num{63602} a \num{49215} (una reducción cercana al \SI{22.6}{\percent}).
+    Esto se debe a que el comando \texttt{compile} optimizó y eliminó lógica redundante, lo cual impactó sobre todo a las celdas combinacionales (que disminuyeron de \num{49771} a \num{38090}), mientras que las secuenciales pasaron de \num{9497} a \num{7554}. 
+    Otro cambio fundamental es que la advertencia de lógica sin mapear (\textit{unmapped logic}) ya no aparece, con lo que se demuestra que todos los componentes ahora corresponden a celdas reales de la biblioteca \texttt{saed14rvt\_tt0p8v25c}.
+    Además, los valores de área adquieren significado físico real; el área de celdas es de \SI{20119.50}{\micro\meter\squared} y se estima ahora el área de interconexión con \SI{44263.19}{\micro\meter\squared}.
+    Esto da un área total en el silicio de \SI{64382.69}{\micro\meter\squared} (esta antes estaba como indefinida al no haber interconexiones físicas modeladas).
+
+    \item \textbf{Reporte de temporización máxima}: 
+    A diferencia de pre-compilación, donde los resultados marcaban un \textit{slack} ficticio de \num{0.00} porque las celdas genéricas no poseían tiempos de propagación reales, en post-compilación la herramienta sí calcula los retardos de la biblioteca y con estos datos se detectó la principal violación temporal crítica en el multiplicador. 
+    Este arranca en el registro \texttt{fpu\_mul/i\_m4stg\_frac/co31\_dff/q\_reg[0]}, propagándose a través de la cadena de acarreo en cascada de los sumadores de fracción y finaliza en \texttt{fpu\_mul/i\_m4stg\_frac/out\_dff/q\_reg[97]}.
+    Este camino acumula un retardo de llegada de \SI{2.37}{\nano\second} frente a un tiempo requerido de \SI{1.99}{\nano\second}, por lo que, se generó un \textit{slack} negativo de \SI{-0.38}{\nano\second} (\textit{VIOLATED}).
+    Este resultado sí es fiable y refleja que la arquitectura del multiplicador no cumple la frecuencia de reloj objetivo sin técnicas de optimización o pipeline adicionales.
+
+    \item \textbf{Reporte de temporización mínima}: 
+    Ocurre un comportamiento similar al de retardo máximo.
+    En la etapa previa, la trayectoria mínima arrojaba un \textit{slack} de \num{0.00} idealizado.
+    Con la compilación y los tiempos de \textit{hold} caracterizados, la herramienta identifica como peor trayectoria de retardo mínimo un lazo retroalimentado en el bloque del divisor.
+    Este inicia y termina en el \textit{flip-flop} \texttt{fpu\_div/fpu\_div\_ctl/i\_divs\_cnt\_lt\_23/q\_reg[0]}, se retroalimenta por medio de la compuerta \texttt{U8} (\texttt{SAEDRVT14\_AO2BB2\_1}). 
+    Dicho camino tiene un tiempo de llegada de \SI{0.04}{\nano\second} contra un tiempo de \textit{hold} requerido de \SI{0.00}{\nano\second}, por lo que resultó en un \textit{slack} positivo de \SI{0.03}{\nano\second} (\textit{MET}).
+    Este cálculo sí es representativo de la realidad física y asegura que el circuito funcione correctamente.
+
+    \item \textbf{Netlist}: 
+    Al examinar el netlist generado, la diferencia principal frente a pre-compilación radica en la sustitución de todas las primitivas abstractas y bloques de alto nivel (\texttt{GTECH\_*}, \texttt{SELECT\_OP}, \texttt{SEQGEN}) por celdas estándar de la tecnología \texttt{SAED14RVT}. 
+    Debido a esta descomposición de bloques funcionales a nivel de compuertas, el archivo prácticamente duplica su longitud (de \num{57208} a \num{113717} líneas).
+    Cabe destacar que, si bien se mantienen los nombres jerárquicos de módulos, todo su contenido interno ahora está mapeado a celdas físicas reales interconectadas.
+\end{itemize}
