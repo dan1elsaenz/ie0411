@@ -1,0 +1,461 @@
+Module: DW01_inc_width4, Ports: 8, Input: 4, Output: 4, Inout: 0
+Module: DW01_inc_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp6_width4, Ports: 15, Input: 9, Output: 6, Inout: 0
+Module: DW01_cmp6_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp2_width11, Ports: 26, Input: 24, Output: 2, Inout: 0
+Module: DW01_cmp2_width11, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width12, Ports: 38, Input: 25, Output: 13, Inout: 0
+Module: DW01_add_width12, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width12, Ports: 38, Input: 25, Output: 13, Inout: 0
+Module: DW01_add_width12, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width12, Ports: 24, Input: 12, Output: 12, Inout: 0
+Module: DW01_inc_width12, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width13, Ports: 41, Input: 27, Output: 14, Inout: 0
+Module: DW01_add_width13, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width13, Ports: 41, Input: 27, Output: 14, Inout: 0
+Module: DW01_add_width13, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width13, Ports: 26, Input: 13, Output: 13, Inout: 0
+Module: DW01_inc_width13, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width11, Ports: 35, Input: 23, Output: 12, Inout: 0
+Module: DW01_add_width11, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width11, Ports: 35, Input: 23, Output: 12, Inout: 0
+Module: DW01_add_width11, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width11, Ports: 22, Input: 11, Output: 11, Inout: 0
+Module: DW01_inc_width11, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_dec_width13, Ports: 26, Input: 13, Output: 13, Inout: 0
+Module: DW01_dec_width13, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width64, Ports: 194, Input: 129, Output: 65, Inout: 0
+Module: DW01_add_width64, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width64, Ports: 194, Input: 129, Output: 65, Inout: 0
+Module: DW01_add_width64, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW_rash_A_width54_SH_width6, Ports: 116, Input: 62, Output: 54, Inout: 0
+Module: DW_rash_A_width54_SH_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width53, Ports: 161, Input: 107, Output: 54, Inout: 0
+Module: DW01_add_width53, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width53, Ports: 161, Input: 107, Output: 54, Inout: 0
+Module: DW01_add_width53, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_ash_A_width64_SH_width4, Ports: 134, Input: 70, Output: 64, Inout: 0
+Module: DW01_ash_A_width64_SH_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width7, Ports: 23, Input: 15, Output: 8, Inout: 0
+Module: DW01_add_width7, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width7, Ports: 23, Input: 15, Output: 8, Inout: 0
+Module: DW01_add_width7, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width6, Ports: 20, Input: 13, Output: 7, Inout: 0
+Module: DW01_add_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width6, Ports: 20, Input: 13, Output: 7, Inout: 0
+Module: DW01_add_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width6, Ports: 20, Input: 13, Output: 7, Inout: 0
+Module: DW01_sub_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width6, Ports: 20, Input: 13, Output: 7, Inout: 0
+Module: DW01_sub_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_ash_A_width106_SH_width6, Ports: 220, Input: 114, Output: 106, Inout: 0
+Module: DW01_ash_A_width106_SH_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW_rash_A_width169_SH_width6, Ports: 346, Input: 177, Output: 169, Inout: 0
+Module: DW_rash_A_width169_SH_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width33, Ports: 101, Input: 67, Output: 34, Inout: 0
+Module: DW01_add_width33, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width33, Ports: 101, Input: 67, Output: 34, Inout: 0
+Module: DW01_add_width33, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width66, Ports: 200, Input: 133, Output: 67, Inout: 0
+Module: DW01_add_width66, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width66, Ports: 200, Input: 133, Output: 67, Inout: 0
+Module: DW01_add_width66, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp6_width13, Ports: 33, Input: 27, Output: 6, Inout: 0
+Module: DW01_cmp6_width13, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width6, Ports: 12, Input: 6, Output: 6, Inout: 0
+Module: DW01_inc_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp2_width6, Ports: 16, Input: 14, Output: 2, Inout: 0
+Module: DW01_cmp2_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp6_width12, Ports: 31, Input: 25, Output: 6, Inout: 0
+Module: DW01_cmp6_width12, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_ash_A_width53_SH_width6, Ports: 114, Input: 61, Output: 53, Inout: 0
+Module: DW01_ash_A_width53_SH_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width55, Ports: 167, Input: 111, Output: 56, Inout: 0
+Module: DW01_add_width55, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width55, Ports: 167, Input: 111, Output: 56, Inout: 0
+Module: DW01_add_width55, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Updating design information... (UID-85)
+Warning: Design 'fpu' contains 3 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : fpu
+Version: X-2025.06-SP1
+Date   : Thu Sep 10 16:10:19 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: global_shift_enable
+              (input port clocked by gclk)
+  Endpoint: fpu_div/fpu_div_exp_dp/ckbuf_div_exp_dp/clken_reg
+            (positive level-sensitive latch clocked by gclk')
+  Path Group: gclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  global_shift_enable (in)                                0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable_buf1 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  test_stub/global_shift_enable (test_stub_scan)          0.00       1.00 r
+  test_stub/se (test_stub_scan)                           0.00       1.00 r
+  fpu_rptr_groups/se (fpu_rptr_groups)                    0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/in[3] (fpu_bufrpt_grp4)       0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/out[3] (fpu_bufrpt_grp4)      0.00       1.00 r
+  fpu_rptr_groups/i_se_add_buf2/in[1] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_se_add_buf2/out[1] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_inq_id_add_buf1/in[27] (fpu_bufrpt_grp32)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_inq_id_add_buf1/out[27] (fpu_bufrpt_grp32)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_inq_id_mul_buf1/in[28] (fpu_bufrpt_grp32)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_inq_id_mul_buf1/out[28] (fpu_bufrpt_grp32)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_inq_id_div_buf1/in[26] (fpu_bufrpt_grp32)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_inq_id_div_buf1/out[26] (fpu_bufrpt_grp32)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/se_div_buf5 (fpu_rptr_groups)           0.00       1.00 r
+  fpu_div/se (fpu_div)                                    0.00       1.00 r
+  fpu_div/fpu_div_exp_dp/se (fpu_div_exp_dp)              0.00       1.00 r
+  fpu_div/fpu_div_exp_dp/I_0/Z (GTECH_NOT)                0.00       1.00 f
+  fpu_div/fpu_div_exp_dp/ckbuf_div_exp_dp/tmb_l (clken_buf)
+                                                          0.00       1.00 f
+  fpu_div/fpu_div_exp_dp/ckbuf_div_exp_dp/I_2/Z (GTECH_NOT)
+                                                          0.00       1.00 r
+  fpu_div/fpu_div_exp_dp/ckbuf_div_exp_dp/C18/Z (GTECH_OR2)
+                                                          0.00       1.00 r
+  fpu_div/fpu_div_exp_dp/ckbuf_div_exp_dp/clken_reg/data_in (**SEQGEN**)
+                                                          0.00       1.00 r
+  data arrival time                                                  1.00
+
+  clock gclk' (rise edge)                                 1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  fpu_div/fpu_div_exp_dp/ckbuf_div_exp_dp/clken_reg/enable (**SEQGEN**)
+                                                          0.00       1.00 r
+  time borrowed from endpoint                             0.00       1.00
+  data required time                                                 1.00
+  --------------------------------------------------------------------------
+  data required time                                                 1.00
+  data arrival time                                                 -1.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  gclk' nominal pulse width                               1.00   
+  library setup time                                      0.00   
+  --------------------------------------------------------------
+  max time borrow                                         1.00   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: global_shift_enable
+              (input port clocked by gclk)
+  Endpoint: fpu_add/fpu_add_exp_dp/ckbuf_add_exp_dp/clken_reg
+            (positive level-sensitive latch clocked by gclk')
+  Path Group: gclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  global_shift_enable (in)                                0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable_buf1 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  test_stub/global_shift_enable (test_stub_scan)          0.00       1.00 r
+  test_stub/se (test_stub_scan)                           0.00       1.00 r
+  fpu_rptr_groups/se (fpu_rptr_groups)                    0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/in[3] (fpu_bufrpt_grp4)       0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/out[3] (fpu_bufrpt_grp4)      0.00       1.00 r
+  fpu_rptr_groups/i_se_add_buf2/in[3] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_se_add_buf2/out[3] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/se_add_exp_buf2 (fpu_rptr_groups)       0.00       1.00 r
+  fpu_add/se_add_exp (fpu_add)                            0.00       1.00 r
+  fpu_add/fpu_add_exp_dp/se (fpu_add_exp_dp)              0.00       1.00 r
+  fpu_add/fpu_add_exp_dp/I_0/Z (GTECH_NOT)                0.00       1.00 f
+  fpu_add/fpu_add_exp_dp/ckbuf_add_exp_dp/tmb_l (clken_buf)
+                                                          0.00       1.00 f
+  fpu_add/fpu_add_exp_dp/ckbuf_add_exp_dp/I_2/Z (GTECH_NOT)
+                                                          0.00       1.00 r
+  fpu_add/fpu_add_exp_dp/ckbuf_add_exp_dp/C18/Z (GTECH_OR2)
+                                                          0.00       1.00 r
+  fpu_add/fpu_add_exp_dp/ckbuf_add_exp_dp/clken_reg/data_in (**SEQGEN**)
+                                                          0.00       1.00 r
+  data arrival time                                                  1.00
+
+  clock gclk' (rise edge)                                 1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  fpu_add/fpu_add_exp_dp/ckbuf_add_exp_dp/clken_reg/enable (**SEQGEN**)
+                                                          0.00       1.00 r
+  time borrowed from endpoint                             0.00       1.00
+  data required time                                                 1.00
+  --------------------------------------------------------------------------
+  data required time                                                 1.00
+  data arrival time                                                 -1.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  gclk' nominal pulse width                               1.00   
+  library setup time                                      0.00   
+  --------------------------------------------------------------
+  max time borrow                                         1.00   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: global_shift_enable
+              (input port clocked by gclk)
+  Endpoint: fpu_add/fpu_add_frac_dp/ckbuf_add_frac_dp/clken_reg
+            (positive level-sensitive latch clocked by gclk')
+  Path Group: gclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  global_shift_enable (in)                                0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable_buf1 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  test_stub/global_shift_enable (test_stub_scan)          0.00       1.00 r
+  test_stub/se (test_stub_scan)                           0.00       1.00 r
+  fpu_rptr_groups/se (fpu_rptr_groups)                    0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/in[3] (fpu_bufrpt_grp4)       0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/out[3] (fpu_bufrpt_grp4)      0.00       1.00 r
+  fpu_rptr_groups/i_se_add_buf2/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_se_add_buf2/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/se_add_frac_buf2 (fpu_rptr_groups)      0.00       1.00 r
+  fpu_add/se_add_frac (fpu_add)                           0.00       1.00 r
+  fpu_add/fpu_add_frac_dp/se (fpu_add_frac_dp)            0.00       1.00 r
+  fpu_add/fpu_add_frac_dp/I_0/Z (GTECH_NOT)               0.00       1.00 f
+  fpu_add/fpu_add_frac_dp/ckbuf_add_frac_dp/tmb_l (clken_buf)
+                                                          0.00       1.00 f
+  fpu_add/fpu_add_frac_dp/ckbuf_add_frac_dp/I_2/Z (GTECH_NOT)
+                                                          0.00       1.00 r
+  fpu_add/fpu_add_frac_dp/ckbuf_add_frac_dp/C18/Z (GTECH_OR2)
+                                                          0.00       1.00 r
+  fpu_add/fpu_add_frac_dp/ckbuf_add_frac_dp/clken_reg/data_in (**SEQGEN**)
+                                                          0.00       1.00 r
+  data arrival time                                                  1.00
+
+  clock gclk' (rise edge)                                 1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  fpu_add/fpu_add_frac_dp/ckbuf_add_frac_dp/clken_reg/enable (**SEQGEN**)
+                                                          0.00       1.00 r
+  time borrowed from endpoint                             0.00       1.00
+  data required time                                                 1.00
+  --------------------------------------------------------------------------
+  data required time                                                 1.00
+  data arrival time                                                 -1.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  gclk' nominal pulse width                               1.00   
+  library setup time                                      0.00   
+  --------------------------------------------------------------
+  max time borrow                                         1.00   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: global_shift_enable
+              (input port clocked by gclk)
+  Endpoint: cluster_header/I0/rst_repeater/lockup/so_l_reg
+            (positive level-sensitive latch clocked by gclk')
+  Path Group: gclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  global_shift_enable (in)                                0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable_buf1 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  test_stub/global_shift_enable (test_stub_scan)          0.00       1.00 r
+  test_stub/se (test_stub_scan)                           0.00       1.00 r
+  fpu_rptr_groups/se (fpu_rptr_groups)                    0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/in[2] (fpu_bufrpt_grp4)       0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/out[2] (fpu_bufrpt_grp4)      0.00       1.00 r
+  fpu_rptr_groups/i_se_mul64_buf2/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_se_mul64_buf2/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/se_cluster_header_buf2 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  cluster_header/se (bw_clk_cl_fpu_cmp)                   0.00       1.00 r
+  cluster_header/I0/se (cluster_header)                   0.00       1.00 r
+  cluster_header/I0/rst_repeater/se (synchronizer_asr)
+                                                          0.00       1.00 r
+  cluster_header/I0/rst_repeater/repeater/se (bw_u1_soffasr_2x)
+                                                          0.00       1.00 r
+  cluster_header/I0/rst_repeater/repeater/i0/se (zsoffasr_prim)
+                                                          0.00       1.00 r
+  cluster_header/I0/rst_repeater/repeater/i0/I_0/Z (GTECH_NOT)
+                                                          0.00       1.00 f
+  cluster_header/I0/rst_repeater/repeater/i0/C7/Z (GTECH_OR2)
+                                                          0.00       1.00 f
+  cluster_header/I0/rst_repeater/repeater/i0/so (zsoffasr_prim)
+                                                          0.00       1.00 f
+  cluster_header/I0/rst_repeater/repeater/so (bw_u1_soffasr_2x)
+                                                          0.00       1.00 f
+  cluster_header/I0/rst_repeater/lockup/sd (bw_u1_scanl_2x)
+                                                          0.00       1.00 f
+  cluster_header/I0/rst_repeater/lockup/I_2/Z (GTECH_NOT)
+                                                          0.00       1.00 r
+  cluster_header/I0/rst_repeater/lockup/so_l_reg/data_in (**SEQGEN**)
+                                                          0.00       1.00 r
+  data arrival time                                                  1.00
+
+  clock gclk' (rise edge)                                 1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  cluster_header/I0/rst_repeater/lockup/so_l_reg/enable (**SEQGEN**)
+                                                          0.00       1.00 r
+  time borrowed from endpoint                             0.00       1.00
+  data required time                                                 1.00
+  --------------------------------------------------------------------------
+  data required time                                                 1.00
+  data arrival time                                                 -1.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  gclk' nominal pulse width                               1.00   
+  library setup time                                      0.00   
+  --------------------------------------------------------------
+  max time borrow                                         1.00   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: global_shift_enable
+              (input port clocked by gclk)
+  Endpoint: cluster_header/I0/dbginit_repeater/lockup/so_l_reg
+            (positive level-sensitive latch clocked by gclk')
+  Path Group: gclk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock gclk (rise edge)                                  0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  global_shift_enable (in)                                0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_ctu_tst_buf1_lo/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/global_shift_enable_buf1 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  test_stub/global_shift_enable (test_stub_scan)          0.00       1.00 r
+  test_stub/se (test_stub_scan)                           0.00       1.00 r
+  fpu_rptr_groups/se (fpu_rptr_groups)                    0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/in[2] (fpu_bufrpt_grp4)       0.00       1.00 r
+  fpu_rptr_groups/i_se_buf1/out[2] (fpu_bufrpt_grp4)      0.00       1.00 r
+  fpu_rptr_groups/i_se_mul64_buf2/in[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/i_se_mul64_buf2/out[2] (fpu_bufrpt_grp4)
+                                                          0.00       1.00 r
+  fpu_rptr_groups/se_cluster_header_buf2 (fpu_rptr_groups)
+                                                          0.00       1.00 r
+  cluster_header/se (bw_clk_cl_fpu_cmp)                   0.00       1.00 r
+  cluster_header/I0/se (cluster_header)                   0.00       1.00 r
+  cluster_header/I0/dbginit_repeater/se (synchronizer_asr)
+                                                          0.00       1.00 r
+  cluster_header/I0/dbginit_repeater/repeater/se (bw_u1_soffasr_2x)
+                                                          0.00       1.00 r
+  cluster_header/I0/dbginit_repeater/repeater/i0/se (zsoffasr_prim)
+                                                          0.00       1.00 r
+  cluster_header/I0/dbginit_repeater/repeater/i0/I_0/Z (GTECH_NOT)
+                                                          0.00       1.00 f
+  cluster_header/I0/dbginit_repeater/repeater/i0/C7/Z (GTECH_OR2)
+                                                          0.00       1.00 f
+  cluster_header/I0/dbginit_repeater/repeater/i0/so (zsoffasr_prim)
+                                                          0.00       1.00 f
+  cluster_header/I0/dbginit_repeater/repeater/so (bw_u1_soffasr_2x)
+                                                          0.00       1.00 f
+  cluster_header/I0/dbginit_repeater/lockup/sd (bw_u1_scanl_2x)
+                                                          0.00       1.00 f
+  cluster_header/I0/dbginit_repeater/lockup/I_2/Z (GTECH_NOT)
+                                                          0.00       1.00 r
+  cluster_header/I0/dbginit_repeater/lockup/so_l_reg/data_in (**SEQGEN**)
+                                                          0.00       1.00 r
+  data arrival time                                                  1.00
+
+  clock gclk' (rise edge)                                 1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  cluster_header/I0/dbginit_repeater/lockup/so_l_reg/enable (**SEQGEN**)
+                                                          0.00       1.00 r
+  time borrowed from endpoint                             0.00       1.00
+  data required time                                                 1.00
+  --------------------------------------------------------------------------
+  data required time                                                 1.00
+  data arrival time                                                 -1.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  gclk' nominal pulse width                               1.00   
+  library setup time                                      0.00   
+  --------------------------------------------------------------
+  max time borrow                                         1.00   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+1

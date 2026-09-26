@@ -1,0 +1,140 @@
+% =============================================================================
+% p4.tex
+% Análisis de Temporización
+% =============================================================================
+
+\section{Análisis de Temporización}
+
+\inciso{
+  Abra en el esquemático la trayectoria de temporización máxima más crítica e incluya una captura con al menos las primeras 5 celdas de dicha trayectoria.
+}
+
+En la Figura \ref{fig:4a} se muestra el inicio de la trayectoria crítica, desde el \textit{flip-flop} \texttt{q\_reg[0]} correspondiente al \textit{Startpoint}.
+Luego, se pasa por la cadena de sumadores de un bit \texttt{U1\_0} a \texttt{U1\_3}, que corresponden a las primeras cuatro compuertas por las que se propaga el acarreo (\texttt{carry[1]} a \texttt{carry[3]}).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.9\linewidth]{images/4a.png}
+  \caption{Primeras cinco celdas de la trayectoria crítica de temporización máxima.}
+  \label{fig:4a}
+\end{figure}
+
+\inciso{
+  Explique el cálculo realizado por la herramienta para obtener el \texttt{slack} de una trayectoria.
+}
+
+El \textit{slack} se calcula como la diferencia entre el tiempo requerido de llegada de los datos (\textit{required arrival time}), denotado por \textit{RAT}, y el tiempo real de llegada de los datos (\textit{arrival time}), identificado como \textit{AT}:
+\begin{equation}
+  \textit{slack} = \textit{RAT} - \textit{AT}.
+\end{equation}
+
+Como se estudió en clase, el \textit{AT} se obtiene acumulando, desde \textit{startpoint} hacia \textit{endpoint}, los retardos incrementales de cada celda.
+Por ejemplo, en la trayectoria crítica de la Figura \ref{fig:4a}, este acumulado llega a \SI{2.37}{\nano\second} en el pin \texttt{D} del \textit{flip-flop} de destino.
+
+Luego, el \textit{data required time} se calcula hacia atrás a partir del flanco de reloj de captura.
+Para este, se toma el período nominal del reloj y se le resta el tiempo de \textit{setup} de la librería del \textit{flip-flop} de destino.
+En el ejemplo anterior, el flanco de captura llega en \SI{2.00}{\nano\second} y al restar \SI{0.01}{\nano\second} de \textit{setup time}, el tiempo requerido resulta en \SI{1.99}{\nano\second}.
+
+Finalmente, el \textit{slack} es la resta de ambos valores: $1.99 - 2.37 = \SI{-0.38}{\nano\second}$.
+Un \textit{slack} negativo indica que el dato llega después de lo requerido (\texttt{VIOLATED}), mientras que un \texttt{slack} mayor o igual a cero indica que la restricción de temporización se cumple (\texttt{MET}).
+
+Para el análisis de temporización mínima el procedimiento es análogo, pero la resta se invierte, puesto que en este caso el dato debe llegar \textit{después} del tiempo mínimo requerido:
+\begin{equation}
+  \textit{slack} = \textit{AT} - \textit{RAT}.
+\end{equation}
+
+\inciso{
+  Para el análisis de temporización mínima, incluya el reporte completo de la peor trayectoria, así como el esquemático de la trayectoria completa (de inicio a final).
+}
+
+En el Código \ref{lst:min-timing} se observa que la peor trayectoria de temporización mínima es una trayectoria que inicia y termina en el mismo \textit{flip-flop}.
+Asimismo, en la Figura \ref{fig:4c} se muestra el esquemático de la trayectoria correspondiente.
+Esta pasa por una compuerta combinacional (\texttt{U8}) que realimenta su propia entrada.
+El retardo acumulado de \SI{0.04}{\nano\second} es mayor que el tiempo de \textit{hold} requerido de \SI{0.00}{\nano\second}, por lo que el \textit{slack} resultante es positivo (\texttt{MET}).
+
+\lstinputlisting[
+  firstline=2, lastline=52,
+  caption={Reporte completo de la peor trayectoria de temporización mínima.},
+  label={lst:min-timing}
+]{results/report_timing_min_worst}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.9\linewidth]{images/4c.png}
+  \caption{Esquemático completo de la peor trayectoria de temporización mínima.}
+  \label{fig:4c}
+\end{figure}
+
+\inciso{
+  Utilizando el comando \texttt{get\_attribute} sobre el puerto \texttt{pcx\_fpio\_data\_px2}, indique la dirección del bit que coincida con los últimos dos dígitos de su carné.
+}
+
+Dado que el equipo está conformado por dos integrantes, se incluye el resultado para ambos:
+
+\begin{lstlisting}[caption={Comando \texttt{get\_attribute} para los bits 99 y 72 de \texttt{pcx\_fpio\_data\_px2}.}, label={lst:get-attribute}]
+dc_shell> get_attribute pcx_fpio_data_px2[99] direction
+out
+dc_shell> get_attribute pcx_fpio_data_px2[72] direction
+out
+\end{lstlisting}
+
+El resultado obtenido indica que la dirección de los bits correspondientes es \texttt{out}; es decir, son salidas.
+
+\inciso{
+  Incluya el reporte de temporización máxima (\texttt{report\_timing -to}) que finaliza en el bit del registro \texttt{fpu\_mul/i\_m4stg\_frac/out\_dff/q\_reg} que coincida con los últimos dos dígitos de su carné.
+}
+
+Nuevamente, dado que el equipo está conformado por dos integrantes, los comandos ejecutados fueron los mostrados en el Código \ref{lst:report-timing-cmd}.
+
+\begin{lstlisting}[caption={Comandos \texttt{report\_timing -to} para los bits $99$ y $72$ de \texttt{out\_dff/q\_reg}.}, label={lst:report-timing-cmd}]
+dc_shell> report_timing -to fpu_mul/i_m4stg_frac/out_dff/q_reg[99]/D
+dc_shell> report_timing -to fpu_mul/i_m4stg_frac/out_dff/q_reg[72]/D
+\end{lstlisting}
+
+Primero para el bit $99$, a diferencia de otros bits del mismo registro, el Código \ref{lst:report-timing-99} muestra que la herramienta no reportó ninguna trayectoria.
+Esto indica que bajo las restricciones y el modo de operación del análisis, Design Compiler no encontró ningún camino de temporización activo que finalice en dicho pin.
+
+\lstinputlisting[
+  firstline=2, lastline=16,
+  caption={Resultado del \texttt{report\_timing -to} para \texttt{out\_dff/q\_reg[99]}.},
+  label={lst:report-timing-99}
+]{results/report_timing_to_qreg99}
+
+En cambio, para el bit $72$ sí se obtuvo una trayectoria completa, mostrada en el Código \ref{lst:report-timing-72}, con un \textit{slack} positivo de \SI{0.21}{\nano\second} (\texttt{MET}).
+
+\lstinputlisting[
+  firstline=2, lastline=209,
+  caption={Resultado del \texttt{report\_timing -to} para \texttt{out\_dff/q\_reg[72]}.},
+  label={lst:report-timing-72}
+]{results/report_timing_to_qreg72}
+
+\inciso{
+  Utilizando el botón \textit{Create Path Slack Histogram}, genere un histograma de todas las trayectorias cuyo \texttt{slack} sea menor a $0$ e incluya una captura del resultado.
+}
+
+El histograma de la Figura \ref{fig:4f} muestra un total de $50$ trayectorias violadas ($20$ en el rango más cercano a \SI{-0.38}{\nano\second} y $30$ en el rango cercano a \SI{-0.34}{\nano\second}).
+Específicamente, se obtuvo \SI{-0.381155}{\nano\second} como el peor \textit{slack} del diseño, consistente con la trayectoria crítica reportada en los incisos anteriores.
+Para la generación del histograma, se mantuvieron los parámetros predeterminados (\texttt{-nworst 10} y \texttt{-max\_paths 50}), como explicó el profesor al realizarle dicha consulta.
+
+Para ilustrar cómo varía este resultado según los parámetros del histograma, se repitió la consulta aumentando el límite de trayectorias a \texttt{-max\_paths 500} (con \texttt{-nworst 10}).
+Como se observa en la Figura \ref{fig:4f-alt}, el total de trayectorias violadas sube de $50$ a $500$ ($20$ siguen concentradas en el rango más cercano a \SI{-0.38}{\nano\second}, mientras que las $480$ restantes se ubican en el rango cercano a \SI{-0.34}{\nano\second}).
+Esto evidencia que el diseño tiene muchas más violaciones de las que se ven con los parámetros por defecto; para mostrar todas las trayectorias que presentan violaciones se debe aumentar el valor de \texttt{max\_paths} a un valor considerablemente mayor que salió del alcance de las mediciones realizadas por su elevado valor..
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/4f.png}
+    \caption{Parámetros predeterminados (\texttt{-nworst 10}, \texttt{-max\_paths 50}).}
+    \label{fig:4f}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/4f_alt.png}
+    \caption{Límite aumentado (\texttt{-nworst 10}, \texttt{-max\_paths 500}).}
+    \label{fig:4f-alt}
+  \end{subfigure}
+  \caption{Comparación de histogramas de trayectorias con \texttt{slack} menor a $0$ al variar los parámetros de búsqueda.}
+  \label{fig:4f-comparacion}
+\end{figure}
