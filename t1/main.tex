@@ -1,0 +1,50 @@
+% =============================================================================
+% main.tex
+% =============================================================================
+
+\documentclass[12pt,letterpaper]{reporte}
+
+\input{config/preamble}
+
+% Referencias bibliográficas
+\addbibresource{references.bib}
+
+% Información
+\courseinitials{IE-0411}
+\coursename{Diseño VLSI}
+\coursegroup{1}
+\faculty{Escuela de Ingeniería Eléctrica}
+\university{Universidad de Costa Rica}
+\addprofessor{Ing. Erick Carvajal Barboza, Ph.D.}
+\DTMsavedate{deadline}{2026-09-26} % YYYY-MM-DD
+
+\title{Tarea 1}
+\subtitle{Exploración de una librería de celdas}
+
+% Autor
+\addauthor{Daniel Sáenz Obando}{C37099}{daniel.saenzobando@ucr.ac.cr}
+
+%%
+% Inicio del documento
+%%
+\begin{document}
+
+% Portada
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+% Contenidos
+\input{content/1_intro}
+\input{content/2_lef}
+\input{content/3_lib}
+\input{content/4_tt025c}
+\input{content/5_gds}
+\input{content/6_techlef}
+\newpage
+
+\section{Referencias}
+\printbibliography[heading=none]
+
+\end{document}
