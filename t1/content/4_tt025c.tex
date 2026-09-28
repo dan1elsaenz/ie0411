@@ -1,0 +1,129 @@
+% =============================================================================
+% 4_lib_tt025c.tex
+% Archivo sky130_fd_sc_hd__tt_025C_1v80.lib
+% =============================================================================
+
+\section{Caracterización eléctrica} \label{sec:lib-tt025c}
+
+Para este apartado se solicita analizar el archivo \texttt{sky130\_fd\_sc\_hd\_\_tt\_025C\_1v80.lib}.
+Este archivo corresponde a la esquina PVT nominal (proceso típico, \qty{25}{\celsius}, \qty{1.8}{\volt}).
+Asimismo, en su encabezado define las unidades utilizadas en todo el archivo: tiempo en \unit{\nano\second}, tensión eléctrica en \unit{\volt}, potencia de fuga en \unit{\nano\watt}, corriente eléctrica en \unit{\milli\ampere} y capacitancia en \unit{\pico\farad}.
+
+\inciso{Potencia de fuga. ¿Qué hace que varíe?}
+
+Para cada celda, el archivo reporta primero el atributo \texttt{cell\_leakage\_power}, que corresponde a un valor promedio de la potencia de fuga de la celda.
+Luego, un conjunto de grupos \texttt{leakage\_power()}, cada uno asociado a una condición lógica de las entradas mediante el atributo \texttt{when} (por ejemplo, \texttt{!A1\&!A2\&!A3\&!B1\&C1}); el manual de referencia de Liberty distingue justamente estos dos casos como potencia de fuga \textit{state-independent} (\texttt{cell\_leakage\_power}) y \textit{state-dependent} (grupos \texttt{leakage\_power()}) \cite{LibertyRefManual2017}.
+
+El número de estos grupos corresponde a todas las combinaciones posibles de las entradas de la celda ($2^{n}$ para $n$ entradas), puesto que la potencia de fuga depende de qué transistores de la red \textit{pull-up}/\textit{pull-down} están apagados.
+Asimismo, depende de qué tantos transistores en serie se encuentren apagados simultáneamente, pues según el \textit{stack effect}, la corriente de fuga que puede fluir es menor, mientras que estados lógicos donde un solo transistor bloquea la corriente presentan mayor fuga.
+Por esta razón, la potencia de fuga varía según el estado lógico de las entradas, tal como se resume en la Tabla \ref{tab:lib-leakage}.
+
+% Fuente: sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+\begin{table}[htbp]
+  \centering
+  \begin{tblr}{colspec = {c c c c}}
+    \toprule
+    Celda & \texttt{cell\_leakage\_power} (\si{\nano\watt}) & Límite inferior (\si{\nano\watt}) & Límite superior (\si{\nano\watt}) \\
+    \midrule
+    \texttt{a311o\_1} & $1.5669190$ & $0.3897$ & $3.3112$ \\ % cell_leakage_power 22555; min 22546, max 22478
+    \texttt{fa\_1} & $7.2992950$ & $1.6122$ & $12.3163$ \\ % cell_leakage_power 71340; min 71331, max 71311
+    \bottomrule
+  \end{tblr}
+  \caption{Potencia de fuga promedio y rango observado entre las distintas entradas.}
+  \label{tab:lib-leakage}
+\end{table}
+
+Aunque el desglose por estado es más preciso, cada uno de estos dos valores se emplea en una etapa distinta del flujo de diseño.
+En etapas tempranas, todavía no se conoce en qué estado lógico va a estar cada celda durante la operación real del circuito, por lo que las herramientas usan \texttt{cell\_leakage\_power} como una estimación rápida.
+En cambio, en etapas de \textit{sign-off}, sí se cuenta con vectores de actividad que indican el estado lógico más probable de cada entrada.
+
+\inciso{Los distintos pines y su capacitancia asociada. ¿Qué representa dicha capacitancia?}
+
+Cada pin de entrada declara los atributos \texttt{capacitance}, \texttt{rise\_capacitance} y \texttt{fall\_capacitance}, que representan la capacitancia de entrada (carga) vista por la celda que maneja dicho pin \cite{LibertyRefManual2017}.
+Según el manual de referencia, \texttt{rise\_capacitance} y \texttt{fall\_capacitance} definen esta carga específicamente para cuando la señal de entrada está subiendo o bajando, respectivamente \cite{LibertyRefManual2017}.
+El valor \texttt{capacitance}, en cambio, no está definido como el promedio de ambos, sino como un valor general de carga que no distingue el sentido de la transición; de hecho, el manual muestra un ejemplo donde \texttt{capacitance} ni siquiera coincide con el promedio de \texttt{rise\_capacitance} y \texttt{fall\_capacitance} \cite{LibertyRefManual2017}.
+En los datos de esta librería, sin embargo, \texttt{capacitance} sí coincide numéricamente con el promedio de \texttt{rise\_capacitance} y \texttt{fall\_capacitance} para cada pin (Tabla \ref{tab:lib-capacitancia-entrada}), aunque el formato Liberty no lo exija.
+
+De forma similar a la potencia de fuga, este valor general resulta útil cuando no se necesita diferenciar el sentido de la transición, por ejemplo al estimar de forma rápida la capacitancia total que ve una celda o al analizar el \textit{fanout} sin analizar cada flanco por separado.
+En cambio, \texttt{rise\_capacitance} y \texttt{fall\_capacitance} se utilizan cuando el análisis sí distingue el flanco, como ocurre en el cálculo de retardo y transición de cada arco de temporización, donde cada flanco de subida o de bajada se calcula de forma independiente.
+
+Por otra parte, los pines de salida no declaran una capacitancia como tal, sino un límite \texttt{max\_capacitance} de carga que pueden manejar sin violar las especificaciones de temporización de la celda.
+Las Tablas \ref{tab:lib-capacitancia-entrada} y \ref{tab:lib-capacitancia-salida} resumen estos valores para la celda mínima de cada compuerta asignada.
+
+% Fuente: sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+\begin{table}[htbp]
+  \centering
+  \begin{subtable}[t]{\linewidth}
+    \centering
+    \begin{tblr}{colspec = {c c c c c}}
+      \toprule
+      Celda & Pin & \texttt{capacitance} (\si{\femto\farad}) & \texttt{rise} (\si{\femto\farad}) & \texttt{fall} (\si{\femto\farad}) \\
+      \midrule
+      \SetCell[r=5]{c,m}{\texttt{a311o\_1}} & \texttt{A1} & $2.272$ & $2.354$ & $2.190$ \\ % capacitance 22579, rise 22596, fall 22582
+      & \texttt{A2} & $2.303$ & $2.401$ & $2.206$ \\ % capacitance 22599, rise 22616, fall 22602
+      & \texttt{A3} & $2.375$ & $2.529$ & $2.221$ \\ % capacitance 22619, rise 22636, fall 22622
+      & \texttt{B1} & $2.338$ & $2.514$ & $2.162$ \\ % capacitance 22639, rise 22656, fall 22642
+      & \texttt{C1} & $2.253$ & $2.446$ & $2.060$ \\ % capacitance 22659, rise 22676, fall 22662
+      \cmidrule{2-5}
+      \SetCell[r=3]{c,m}{\texttt{fa\_1}} & \texttt{A} & $6.729$ & $6.896$ & $6.561$ \\ % capacitance 71364, rise 71371, fall 71367
+      & \texttt{B} & $6.026$ & $6.181$ & $5.872$ \\ % capacitance 71374, rise 71381, fall 71377
+      & \texttt{CIN} & $4.523$ & $4.583$ & $4.463$ \\ % capacitance 71384, rise 71391, fall 71387
+      \bottomrule
+    \end{tblr}
+    \caption{Capacitancia de los pines de entrada.}
+    \label{tab:lib-capacitancia-entrada}
+  \end{subtable}
+
+  \vspace{1em}
+
+  \begin{subtable}[t]{0.6\linewidth}
+    \centering
+    \begin{tblr}{colspec = {c c c}}
+      \toprule
+      Celda & Pin & \texttt{max\_capacitance} (\si{\femto\farad}) \\
+      \midrule
+      \texttt{a311o\_1} & \texttt{X} & $142.832$ \\ % max_capacitance, línea 22806
+      \cmidrule{2-3}
+      \SetCell[r=2]{c,m}{\texttt{fa\_1}} & \texttt{COUT} & $156.565$ \\ % max_capacitance, línea 71471
+      & \texttt{SUM} & $155.650$ \\ % max_capacitance, línea 71702
+      \bottomrule
+    \end{tblr}
+    \caption{Límite de carga de los pines de salida.}
+    \label{tab:lib-capacitancia-salida}
+  \end{subtable}
+
+  \caption{Capacitancia de entrada y límite de carga de salida, para cada compuerta analizada.}
+  \label{tab:lib-capacitancia}
+\end{table}
+
+\inciso{La potencia dinámica. ¿Qué hace que varíe?}
+
+La potencia dinámica se almacena por medio de grupos \texttt{internal\_power()} en cada pin, dentro de los cuales se tienen tablas de \texttt{rise\_power} y \texttt{fall\_power} que entregan la energía disipada internamente en la celda (en \unit{\pico\joule}) durante una transición de subida o de bajada, respectivamente.
+
+Para los pines de entrada, esta energía se accede a partir de la pendiente de la señal de entrada (\texttt{index\_1}) y modela principalmente la corriente de cortocircuito que pasa entre $V_{DD}$ y GND mientras ambos transistores de la red conducen durante la transición \cite{LibertyRefManual2017}.
+Para los pines de salida, la energía se accede tanto por la pendiente de entrada como por la capacitancia de carga en la salida (\texttt{index\_2}).
+
+En ambos casos, la potencia dinámica total de la celda crece con la pendiente de las señales de entrada, con la capacitancia de carga en sus salidas y con la frecuencia de cambio del circuito.
+
+\inciso{Retardo. ¿Qué hace que varíe? ¿Cómo se interpreta la información brindada en el archivo?}
+
+Al igual que en los anteriores, el retardo se modela por medio de grupos \texttt{timing()}, uno por cada combinación de salida y de entrada (\texttt{related\_pin}).
+En este caso, cada grupo contiene dos tablas de retardo, \texttt{cell\_rise} y \texttt{cell\_fall}, así como dos tablas de transición de salida, \texttt{rise\_transition} y \texttt{fall\_transition}.
+Aunque comparten los mismos ejes, estas dos parejas de tablas representan magnitudes distintas, pues \texttt{cell\_rise}\slash{}\texttt{cell\_fall} es el retardo (el tiempo entre que la entrada cruza su punto de referencia y la salida cruza el suyo) y \texttt{rise\_transition}\slash{}\texttt{fall\_transition} es el \textit{slew} de la propia señal de salida (cuánto tarda esta en pasar de su umbral bajo a su umbral alto, independiente de cuándo llegó) \cite{LibertyRefManual2017}.
+
+Esta distinción importa porque la salida de una celda es la entrada de la siguiente, entonces el valor de \texttt{rise\_transition}\slash{}\texttt{fall\_transition} de un arco es el que se usa como \texttt{index\_1} al consultar las tablas de la celda que recibe esa señal.
+Todas estas tablas se representan bajo el modelo \textit{Non-Linear Delay Model} (NLDM) visto en el curso, en el cual el eje \texttt{index\_1} corresponde a la pendiente (tiempo de transición) de la señal de entrada y el eje \texttt{index\_2} corresponde a la capacitancia de carga en la salida, en \unit{\pico\farad} \cite{LibertyRefManual2017}.
+El retardo real para una condición dada se obtiene interpolando dentro de esta tabla.
+
+Adicionalmente, cada arco declara un atributo \texttt{timing\_sense}, que indica si la salida cambia en el mismo sentido que la entrada (\texttt{positive\_unate}) o en sentido opuesto (\texttt{negative\_unate}) \cite{LibertyRefManual2017}.
+En \texttt{a311o\_1}, todos los arcos hacia \texttt{X} son \texttt{positive\_unate}, pues su función lógica es monótona respecto a cada entrada.
+En \texttt{fa\_1} ocurre algo distinto entre sus dos salidas.
+Hacia \texttt{COUT} todos los arcos son también \texttt{positive\_unate}, pero hacia \texttt{SUM} el archivo declara, para cada entrada, dos arcos de temporización distintos (uno \texttt{positive\_unate} y otro \texttt{negative\_unate}).
+
+\inciso{En el caso de la celda \texttt{sky130\_fd\_sc\_hd\_\_decap\_*}, no se incluye la gran mayoría de los datos solicitados ¿por qué?}
+
+% Bloque cell ("sky130_fd_sc_hd__decap_12"), líneas 48845-48868 (sky130_fd_sc_hd__tt_025C_1v80.lib)
+Al revisar, por ejemplo, el bloque de \texttt{sky130\_fd\_sc\_hd\_\_decap\_12}, se observa que únicamente declara los atributos \texttt{area}, \texttt{cell\_footprint} y \texttt{cell\_leakage\_power}, así como los cuatro \texttt{pg\_pin} de alimentación (\texttt{VPWR}, \texttt{VGND}, \texttt{VPB}, \texttt{VNB}); es decir, no contiene ningún bloque \texttt{pin()} de señal.
+Esto se debe a que las celdas \texttt{decap} son celdas de relleno físicas (\textit{filler cells}) que implementan únicamente capacitores de desacople entre los rieles de alimentación y GND, sin función lógica ni pines de entrada o salida.
+Al no existir pines de señal, no hay capacitancia de entrada que reportar, no hay cambio lógico que produzca potencia dinámica y no existen arcos de temporización entrada-salida.
+Por ende, lo único que tiene sentido caracterizar es su potencia de fuga y su área.

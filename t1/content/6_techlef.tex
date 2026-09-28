@@ -1,0 +1,49 @@
+% =============================================================================
+% 6_techlef.tex
+% Archivos TECHLEF
+% =============================================================================
+
+\section{Archivos TECHLEF} \label{sec:techlef}
+
+\inciso{¿Qué información está descrita en los archivos \texttt{sky130\_fd\_sc\_hd\_\_<max|min|nom>.tlef}? ¿Para qué se utiliza dicha información?}
+
+A diferencia del archivo \texttt{sky130\_fd\_sc\_hd.lef}, que describe la geometría de cada celda individual, un archivo \textit{technology LEF} (\texttt{tlef}) no contiene información de ninguna celda en particular, sino las reglas físicas y eléctricas del proceso de fabricación que son comunes a todo el diseño.
+Específicamente, cada archivo \texttt{.tlef} define:
+
+\begin{itemize}
+  \item Las unidades de trabajo (\texttt{UNITS}) y el grid de fabricación (\texttt{MANUFACTURINGGRID}).
+
+  \item Los \texttt{SITE} de la librería (\texttt{unithd} y \texttt{unithddbl}), que definen el grid (\texttt{CLASS} y \texttt{SIZE}) y fijan la altura de fila que deben respetar las celdas estándar \cite{CadenceLefDef2009}.
+
+  \item Una capa (\texttt{LAYER}) por cada nivel físico del apilado de metales (\texttt{li1}, \texttt{met1} a \texttt{met5}) y de cada contacto/vía entre ellos (\texttt{mcon}, \texttt{via} a \texttt{via4}).
+  Para cada uno se especifica su ancho mínimo (\texttt{WIDTH}), separación mínima (\texttt{SPACING}/\texttt{SPACINGTABLE}), área mínima (\texttt{AREA}), grosor (\texttt{THICKNESS}), capacitancia por unidad de área y de borde (\texttt{CAPACITANCE}, \texttt{EDGECAPACITANCE}), resistencia (\texttt{RESISTANCE}), límites de densidad de corriente (\texttt{DCCURRENTDENSITY}, \texttt{ACCURRENTDENSITY}), reglas de antena y reglas de densidad de metal (\texttt{MAXIMUMDENSITY}, \texttt{DENSITYCHECKWINDOW}, \texttt{DENSITYCHECKSTEP}).
+
+  \item Las reglas de vía (\texttt{VIA}/\texttt{VIARULE}) que definen la geometría de cada tipo de vía entre capas consecutivas.
+\end{itemize}
+
+Esta información es utilizada por las herramientas de P\&R para construir el grid de \textit{routing} y verificar DRC al trazar las conexiones y colocar vías, así como por herramientas de extracción de parásiticos para estimar, a partir de la geometría de cada red, su resistencia y capacitancia parásitas.
+
+\inciso{¿Qué diferencias existen entre las versiones? ¿Qué significa \texttt{<max|min|nom>}?}
+
+Al comparar los tres archivos, se observa que la geometría de las capas (anchos, separaciones, áreas, grosores), sus capacitancias y las reglas de antena y densidad son iguales entre \texttt{min}, \texttt{nom} y \texttt{max}.
+La diferencia entre ellos es el valor del atributo \texttt{RESISTANCE}, que en las capas de metal se especifica como resistencia de lámina y en las capas de tipo \texttt{CUT} (vías) como resistencia por contacto \cite{CadenceLefDef2009}, tal como se resume en la Tabla \ref{tab:techlef-resistencia} para tres capas de ejemplo.
+El mismo patrón de variación entre \texttt{min}/\texttt{nom}/\texttt{max} se repite en las demás capas.
+
+% Fuente: sky130/sky130_fd_sc_hd__{min,nom,max}.tlef
+\begin{table}[htbp]
+  \centering
+  \begin{tblr}{colspec = {l l l l}}
+    \toprule
+    Capa & \texttt{min} & \texttt{nom} & \texttt{max} \\
+    \midrule
+    \texttt{li1} & $9.2$ & $12.8$ & $17.0$ \\ % línea 76
+    \texttt{met1} & $0.105$ & $0.125$ & $0.145$ \\ % línea 125
+    \texttt{via} & $2.0$ & $4.50$ & $15.0$ \\ % línea 134
+    \bottomrule
+  \end{tblr}
+  \caption{Resistencia de tres capas en las tres versiones del archivo \texttt{techlef}.}
+  \label{tab:techlef-resistencia}
+\end{table}
+
+Esto se debe a que, aparte de la variabilidad de los transistores modelada por las esquinas de proceso \texttt{ff}/\texttt{tt}/\texttt{ss} de los archivos \texttt{.lib}, la fabricación de metales también está sujeta a variaciones (por ejemplo, en el grosor o la resistividad de cada capa), lo cual constituye una esquina de proceso independiente.
+De esta forma, \texttt{<max|min|nom>} se refiere a la esquina de resistencia de interconexión: \texttt{min} representa el caso de menor resistencia (cableado más rápido), \texttt{max} representa el caso de mayor resistencia (cableado más lento), y \texttt{nom} representa el valor típico usado para el análisis funcional nominal.
