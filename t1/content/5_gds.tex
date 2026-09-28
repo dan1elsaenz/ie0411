@@ -1,0 +1,101 @@
+% =============================================================================
+% 5_gds.tex
+% Layouts (GDS)
+% =============================================================================
+
+\section{Archivos GDS} \label{sec:gds}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{gds-a311o_1.pdf}
+    \caption{\texttt{a311o\_1}.}
+  \end{subfigure}
+
+  \begin{subfigure}[t]{\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{gds-a311o_2.pdf}
+    \caption{\texttt{a311o\_2}.}
+  \end{subfigure}
+
+  \begin{subfigure}[t]{\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{gds-a311o_4.pdf}
+    \caption{\texttt{a311o\_4}.}
+  \end{subfigure}
+  \caption{Layouts de las tres variantes de \texttt{a311o}.}
+  \label{fig:gds-a311o}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{gds-fa_1.pdf}
+    \caption{\texttt{fa\_1}.}
+  \end{subfigure}
+
+  \begin{subfigure}[t]{\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{gds-fa_2.pdf}
+    \caption{\texttt{fa\_2}.}
+  \end{subfigure}
+
+  \begin{subfigure}[t]{\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{gds-fa_4.pdf}
+    \caption{\texttt{fa\_4}.}
+  \end{subfigure}
+  \caption{Layouts de las tres variantes de \texttt{fa}.}
+  \label{fig:gds-fa}
+\end{figure}
+
+Las Figuras \ref{fig:gds-a311o} y \ref{fig:gds-fa} muestran el layout completo de las tres variantes de tamaño de \texttt{a311o} y \texttt{fa}, respectivamente.
+A partir de estas imágenes se puede comparar directamente cómo cambia (o no) cada transistor al pasar de la variante mínima a las de mayor tamaño.
+
+\inciso{¿Cambiaron de tamaño todos los transistores?}
+
+La longitud de canal $L$ de un transistor está fijada por el ancho mínimo de \texttt{poly} del proceso y no cambia entre variantes, por lo que cualquier cambio en el ancho efectivo $W$ de un transistor se ve directamente como una columna de \texttt{poly} más ancha (o con más dedos en paralelo) en el layout.
+Para medir esto de forma exacta, se abrió cada archivo \texttt{.gds} con la librería \texttt{gdstk} de Python y se calculó el área total de las capas \texttt{poly}, \texttt{diff} y \texttt{li1} en cada variante.
+La Tabla \ref{tab:gds-layers} confirma que dicha área crece con el tamaño de la celda en ambas compuertas, aunque no en la misma proporción entre capas.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tblr}{colspec = {c c c c c}}
+    \toprule
+    Celda & Variante & Área \texttt{poly} (\si{\micro\meter\squared}) & Área \texttt{diff} (\si{\micro\meter\squared}) & Área \texttt{li1} (\si{\micro\meter\squared}) \\
+    \midrule
+    \SetCell[r=3]{c,m}{\texttt{a311o}} & \texttt{1} & $2.601$ & $5.627$ & $5.005$ \\
+    & \texttt{2} & $3.028$ & $6.385$ & $5.750$ \\
+    & \texttt{4} & $6.468$ & $11.227$ & $10.129$ \\
+    \cmidrule{2-5}
+    \SetCell[r=3]{c,m}{\texttt{fa}} & \texttt{1} & $5.913$ & $6.667$ & $10.725$ \\
+    & \texttt{2} & $6.825$ & $9.381$ & $11.780$ \\
+    & \texttt{4} & $8.674$ & $12.398$ & $14.956$ \\
+    \bottomrule
+  \end{tblr}
+  \caption{Área de las capas \texttt{poly}, \texttt{diff} y \texttt{li1} por variante en el GDS.}
+  \label{tab:gds-layers}
+\end{table}
+
+Al observar las columnas de \texttt{poly} en la Figura \ref{fig:gds-a311o}, no todas se ensanchan por igual, véase que entre \texttt{a311o\_1} y \texttt{a311o\_2} la mayoría se ven prácticamente iguales y solo un dedo se duplica en paralelo (de $6$ a $7$ dedos en total).
+En \texttt{a311o\_4} el cambio es mucho más extenso.
+Aislando únicamente la capa \texttt{poly} se puede contar directamente el número de dedos, porque en vez de los $6$ dedos simples de \texttt{a311o\_1}, en \texttt{a311o\_4} se identifican alrededor de $14$, agrupados en pares o incluso en grupos de cuatro que comparten un mismo puente horizontal; es decir, en la variante más grande el aumento de tamaño se logra principalmente multiplicando dedos en paralelo y no solo ensanchando un dedo existente.
+Esto también se refleja en la capa \texttt{diff}, pues las bandas horizontales de difusión, que en \texttt{a311o\_1} y \texttt{a311o\_2} son continuas, en \texttt{a311o\_4} presentan huecos visibles tanto arriba como abajo, es decir, la difusión activa se partió en más regiones separadas para acomodar los dedos adicionales.
+
+En \texttt{fa} ocurre algo similar, pero hay que distinguir un aspecto al aislar la capa \texttt{poly}.
+El número de dedos aumenta de \texttt{fa\_1} a \texttt{fa\_4} específicamente en los extremos izquierdo y derecho de la celda, que corresponden a las salidas \texttt{COUT} y \texttt{SUM}, mientras que las columnas del centro se mantienen igual en las tres variantes.
+
+Por lo tanto, no todos los transistores cambian de tamaño de igual forma.
+El refuerzo se concentra en los nodos que manejan la mayor carga o determinan el retardo crítico de la compuerta, mientras que el resto se mantiene igual.
+Esto también se nota en la cantidad de contactos, las columnas que se ensanchan pasan de tener uno o dos contactos a tener varios repartidos a lo largo del ancho, mientras que las columnas que no cambian de tamaño mantienen aproximadamente la misma cantidad de contactos en las tres variantes.
+
+Todo esto tiene sentido eléctricamente, pues la resistencia de un transistor es inversamente proporcional a su ancho $W$, de modo que ensanchar un transistor reduce su resistencia efectiva y le permite conducir más corriente en el mismo tiempo.
+
+\inciso{¿Se utiliza una topología similar en todas las variaciones?}
+
+Sí, en el sentido de que las tres variantes de cada compuerta implementan la misma función lógica con los mismos transistores del esquemático (aunque, como se vio en el inciso anterior, alguno de ellos se implemente físicamente con varios dedos en paralelo) y las mismas conexiones entre ellos.
+Además, se mantiene la misma posición relativa de los rieles de alimentación en ambas Figuras \ref{fig:gds-a311o} y \ref{fig:gds-fa}.
+Sin embargo, la distribución espacial dentro de la celda sí cambia ligeramente, debido a que al ensanchar las columnas descritas en el inciso anterior, las columnas y pines que están a su derecha se desplazan hacia afuera para dejarles espacio, de modo que las posiciones relativas de los pines no son idénticas entre variantes aunque el orden en que aparecen sí lo es.
+En otras palabras, la topología \textit{lógica} (qué transistores existen y cómo se conectan) es igual en las tres variantes, pero la topología \textit{física} (cuánto mide y dónde queda cada elemento) se ajusta para acomodar los transistores más anchos.

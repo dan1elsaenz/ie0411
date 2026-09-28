@@ -1,0 +1,31 @@
+% =============================================================================
+% 3_lib_nombres.tex
+% Archivos LIB
+% =============================================================================
+
+\section{Archivos LIB} \label{sec:lib-nombres}
+
+\inciso{Significado de \texttt{<XX>}, \texttt{<YYY>} y \texttt{<ZZ>} en el nombre de los archivos.}
+
+Cada archivo de la carpeta \texttt{lib} tiene la estructura: \texttt{sky130\_fd\_sc\_hd\_\_<XX>\_<YYY>C\_1v<ZZ>.lib}.
+Esta corresponde a la caracterización \textit{timing/power} de la librería estándar bajo un \textit{PVT corner} específico.
+El nombre del archivo se codifica de la siguiente forma:
+
+\begin{itemize}
+    \item \texttt{<XX>}: Esquina de proceso. Modela la variabilidad de fabricación de los transistores nMOS y pMOS.
+    Toma los valores \texttt{ff} (\textit{fast-fast}, transistores más rápidos de lo nominal), \texttt{tt} (\textit{typical-typical}, caso nominal) o \texttt{ss} (\textit{slow-slow}, transistores más lentos de lo nominal).
+
+    \item \texttt{<YYY>C}: Temperatura de operación en grados Celsius, con tres dígitos.
+    Un prefijo \texttt{n} indica una temperatura negativa, mientras que sin prefijo la temperatura es positiva.
+
+    \item \texttt{<ZZ>}: Tensión de alimentación nominal ($V_{DD}$). 
+    Se expresa como \texttt{1v<ZZ>}, donde \texttt{<ZZ>} son los dos dígitos decimales.
+\end{itemize}
+
+\inciso{¿Qué es el \textit{Composite Current Source Noise} (\texttt{ccsnoise}) y para qué sirve en los archivos \texttt{.lib} que lo incluyen en su nombre?}
+
+El \textit{Composite Current Source Noise} (CCS Noise) es una extensión del formato Liberty \cite{SynopsysCCSNoise2005} que, en vez de describir únicamente el comportamiento de retardo y potencia de una celda, sirve para caracterizar la forma de la corriente de ruido que una celda propaga en su salida ante perturbaciones.
+Para esto, modela la celda como una fuente de corriente no lineal para la cual su forma depende del ruido de entrada.
+Esto permite representar con precisión fenómenos como el \textit{crosstalk} capacitivo.
+
+Estos datos sirven para estudiar, por medio de herramientas de análisis de integridad de señal y de ruido, si el ruido inducido por \textit{crosstalk} puede provocar un error que se propague y sea capturado incorrectamente.
