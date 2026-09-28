@@ -15,6 +15,7 @@ Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digit
 | Carpeta    | Contenido                              |
 | ---------- | -------------------------------------- |
 | [`t0`](t0) | Propuesta de artículo de investigación |
+| [`t1`](t1) | Tarea 1 — Exploración de una librería de celdas |
 | [`l1`](l1) | Laboratorio 1 — Síntesis lógica        |
 
 ## Entregas
@@ -22,6 +23,10 @@ Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digit
 ### [`t0`](t0) — Propuesta de artículo de investigación
 
 - **Descripción:** Revisión y propuesta de artículo de investigación a partir de tres _papers_ sobre análisis de timing (STA).
+
+### [`t1`](t1) — Tarea 1: Exploración de una librería de celdas
+
+- **Descripción:** Análisis de las celdas `a311o` y `fa` de la librería estándar `sky130_fd_sc_hd` (SkyWater 130nm), a partir de sus archivos LEF, LIB (caracterización eléctrica y CCS Noise), GDS (layout) y techlef.
 
 ### [`l1`](l1) — Laboratorio 1: Síntesis lógica
 

@@ -1,0 +1,67 @@
+% =============================================================================
+% 2_lef.tex
+% Archivo LEF
+% =============================================================================
+
+\section{Archivo LEF} \label{sec:lef}
+
+\inciso{Tamaño de la celda.}
+
+En el formato LEF, cada variante de una compuerta se describe mediante un bloque \texttt{MACRO}, cuyo campo \texttt{SIZE} indica el ancho y el alto de la caja de la celda; es decir, el área física que ocupa.
+Cada compuerta de la librería \texttt{sky130\_fd\_sc\_hd} tiene varias variantes de tamaño (\texttt{1}, \texttt{2} y \texttt{4}); en la Tabla \ref{tab:lef-tamano} se reporta el tamaño de las tres variantes de ambas compuertas.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tblr}{colspec = {c c c c}}
+    \toprule
+    Celda & Variante & \texttt{Width} (\si{\micro\meter}) & \texttt{Height} (\si{\micro\meter}) \\
+    \midrule
+    \SetCell[r=3]{c,m}{\texttt{a311o}} & \texttt{1} & $3.680$ & $2.720$ \\ % SIZE, línea 8606
+    & \texttt{2} & $4.140$ & $2.720$ \\ % SIZE, línea 8749
+    & \texttt{4} & $7.360$ & $2.720$ \\ % SIZE, línea 8892
+    \cmidrule{2-4}
+    \SetCell[r=3]{c,m}{\texttt{fa}} & \texttt{1} & $7.360$ & $2.720$ \\ % SIZE, línea 28847
+    & \texttt{2} & $8.280$ & $2.720$ \\ % SIZE, línea 29069
+    & \texttt{4} & $10.120$ & $2.720$ \\ % SIZE, línea 29316
+    \bottomrule
+  \end{tblr}
+  \caption{Tamaño de las variantes de cada compuerta asignada.}
+  \label{tab:lef-tamano}
+\end{table}
+
+\inciso{Pines y su tipo de señal.}
+
+Dentro de cada \texttt{MACRO}, los pines de la celda se declaran como \texttt{PIN <nombre>}.
+Cada uno de estos bloques incluye los campos \texttt{DIRECTION}, correspondiente al sentido de la señal respecto a la celda (\texttt{INPUT}, \texttt{OUTPUT} o \texttt{INOUT}); y \texttt{USE}, que hace referencia a la naturaleza eléctrica de dicha señal (\texttt{SIGNAL}, \texttt{POWER} o \texttt{GROUND}).
+
+La Tabla \ref{tab:lef-pines} agrupa los pines por \texttt{DIRECTION} y \texttt{USE}.
+Se observa que ambas celdas siguen una convención de la librería, donde las entradas lógicas se muestran como \texttt{in}/\texttt{signal}, salidas lógicas como \texttt{out}/\texttt{signal} y los cuatro rieles de alimentación (\texttt{VPWR}, \texttt{VGND}, \texttt{VPB}, \texttt{VNB}) como \texttt{inout}.
+Respecto a este último punto, observe que se hace la distinción entre rieles del \textit{n-well} (\texttt{VNB}) y del sustrato \textit{p} (\texttt{VPB}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tblr}{colspec = {c c c c}}
+    \toprule
+    Celda & Pin & \texttt{DIRECTION} & \texttt{USE} \\
+    \midrule
+    \SetCell[r=4]{c,m}{\texttt{a311o\_1}} & \texttt{A1}, \texttt{A2}, \texttt{A3}, \texttt{B1}, \texttt{C1} & \texttt{in} & \texttt{signal} \\ % PIN A1 8609, A2 8619, A3 8628, B1 8637, C1 8646
+    & \texttt{X} & \texttt{out} & \texttt{signal} \\ % PIN X, línea 8690
+    & \texttt{VGND}, \texttt{VNB} & \texttt{inout} & \texttt{ground} \\ % PIN VGND 8655, VNB 8664
+    & \texttt{VPB}, \texttt{VPWR} & \texttt{inout} & \texttt{power} \\ % PIN VPB 8673, VPWR 8681
+    \cmidrule{2-4}
+    \SetCell[r=4]{c,m}{\texttt{fa\_1}} & \texttt{A}, \texttt{B}, \texttt{CIN} & \texttt{in} & \texttt{signal} \\ % PIN A 28850, B 28867, CIN 28882
+    & \texttt{COUT}, \texttt{SUM} & \texttt{out} & \texttt{signal} \\ % PIN COUT 28935, SUM 28946
+    & \texttt{VGND}, \texttt{VNB} & \texttt{inout} & \texttt{ground} \\ % PIN VGND 28898, VNB 28907
+    & \texttt{VPB}, \texttt{VPWR} & \texttt{inout} & \texttt{power} \\ % PIN VPB 28918, VPWR 28926
+    \bottomrule
+  \end{tblr}
+  \caption{Pines de la celda de cada compuerta asignada.}
+  \label{tab:lef-pines}
+\end{table}
+
+\inciso{Compare los distintos tamaños de las diferentes configuraciones de la celda.}
+
+Además de la variante mínima (\texttt{1}), la librería incluye variantes de mayor tamaño para ambas compuertas, identificadas como \texttt{2} y \texttt{4}, cuyo campo \texttt{SIZE} ya se comparó en la Tabla \ref{tab:lef-tamano}.
+En ambos casos la altura de la celda se mantiene fija en \qty{2.720}{\micro\meter}.
+Entonces, lo único que cambia entre variantes es el ancho de la celda, pues las variantes de mayor tamaño requieren transistores más anchos para entregar más corriente.
+

@@ -1,0 +1,27 @@
+% Entorno inciso
+\usepackage[most]{tcolorbox}
+% Contador
+\newcounter{inciso}[section]
+\renewcommand{\theinciso}{\alph{inciso}}
+% Estilo del inciso
+\newtcolorbox{incisobox}{
+  enhanced,
+  sharp corners,
+  colback=white,
+  colframe=black,
+  boxrule=0pt,
+  frame hidden,
+  borderline west={2pt}{0pt}{black},
+  left=10pt,
+  right=0pt,
+  top=4pt,
+  bottom=4pt,
+}
+% Comando
+\newcommand{\inciso}[1]{%
+  \refstepcounter{inciso}%
+  \addcontentsline{toc}{subsection}{Inciso \theinciso}
+  \begin{incisobox}
+    \textbf{\theinciso)} #1
+  \end{incisobox}
+}
