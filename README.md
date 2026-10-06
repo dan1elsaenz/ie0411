@@ -12,11 +12,12 @@ Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digit
 
 ## Estructura del repositorio
 
-| Carpeta    | Contenido                              |
-| ---------- | -------------------------------------- |
-| [`t0`](t0) | Propuesta de artículo de investigación |
+| Carpeta    | Contenido                                       |
+| ---------- | ----------------------------------------------- |
+| [`t0`](t0) | Propuesta de artículo de investigación          |
 | [`t1`](t1) | Tarea 1 — Exploración de una librería de celdas |
-| [`l1`](l1) | Laboratorio 1 — Síntesis lógica        |
+| [`t2`](t2) | Tarea 2 — Algoritmo de Quine-McCluskey          |
+| [`l1`](l1) | Laboratorio 1 — Síntesis lógica                 |
 
 ## Entregas
 
@@ -27,6 +28,15 @@ Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digit
 ### [`t1`](t1) — Tarea 1: Exploración de una librería de celdas
 
 - **Descripción:** Análisis de las celdas `a311o` y `fa` de la librería estándar `sky130_fd_sc_hd` (SkyWater 130nm), a partir de sus archivos LEF, LIB (caracterización eléctrica y CCS Noise), GDS (layout) y techlef.
+
+### [`t2`](t2) — Tarea 2: Algoritmo de Quine-McCluskey
+
+- **Descripción:** Programa en Python que implementa el algoritmo de Quine-McCluskey para simplificar una función booleana (N < 6) a forma suma de productos (SOP), a partir de la lista de mintérminos y de condiciones no importa leídas desde un archivo de texto.
+- **Uso:**
+
+```bash
+python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
+```
 
 ### [`l1`](l1) — Laboratorio 1: Síntesis lógica
 
