@@ -18,6 +18,7 @@ Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digit
 | [`t1`](t1) | Tarea 1 — Exploración de una librería de celdas |
 | [`t2`](t2) | Tarea 2 — Algoritmo de Quine-McCluskey          |
 | [`l1`](l1) | Laboratorio 1 — Síntesis lógica                 |
+| [`l2`](l2) | Laboratorio 2 — Diseño físico                   |
 
 ## Entregas
 
@@ -42,6 +43,11 @@ python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
 
 - **Descripción:** Síntesis lógica de una unidad de punto flotante con Synopsys Design Compiler con la librería `saed14rvt_tt0p8v25c`. Incluye análisis de área, timing y potencia antes y después de la compilación.
 - **Herramientas:** Synopsys Design Compiler.
+
+### [`l2`](l2) — Laboratorio 2: Diseño físico
+
+- **Descripción:** Diseño físico de la unidad de punto flotante (floorplan, power plan, placement, CTS y routing), a partir del netlist sintetizado en el laboratorio 1. Se realizó un análisis de temporización, congestión, reloj y IR Drop.
+- **Herramientas:** Synopsys IC Compiler II.
 
 ## Licencia
 
