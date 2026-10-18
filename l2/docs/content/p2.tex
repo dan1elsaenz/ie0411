@@ -1,0 +1,115 @@
+% =============================================================================
+% p2.tex
+% Powerplan
+% =============================================================================
+
+\section{Power plan}
+
+\inciso{
+  Ejecute los comandos del script \texttt{powerplan.tcl} hasta la línea 36 (\texttt{compile\_pg -strategies ring}).
+  Incluya un resumen sobre la función de los comandos ejecutados y una captura de pantalla que muestre lo ejecutado.
+}
+\begin{lstlisting}[language=tcl]
+create_pg_region top_power_ring_region -core -expand_by_edge \
+  "{{side: 1} {offset: $top_offset}} {{side: 2} {offset: $top_offset}} \
+   {{side: 3} {offset: $top_offset}} {{side: 4} {offset: $top_offset}}"
+
+create_pg_ring_pattern \
+  ring \
+  -horizontal_layer $hm_top -vertical_layer $vm_top \
+  -horizontal_width $top_ring_width -vertical_width $top_ring_width \
+  -horizontal_spacing $top_ring_spacing -vertical_spacing $top_ring_spacing
+
+set_pg_strategy ring -pg_regions { top_power_ring_region } -pattern {{ name: ring} { nets: "VSS VDD" }}
+
+compile_pg -strategies ring
+\end{lstlisting}
+
+Primero, se definen varias variables \texttt{TCL} (anchos, \textit{offsets} y capas) que parametrizan el anillo.
+Luego, \texttt{create\_pg\_region} define una región de potencia/tierra llamada \texttt{top\_power\_ring\_region}, usando el área del \textit{core} (\texttt{-core}) expandida hacia afuera un \textit{offset} fijo en cada uno de sus cuatro lados mediante \texttt{-expand\_by\_edge}; esta región es la que delimita dónde se va a construir el anillo.
+
+Después, \texttt{create\_pg\_ring\_pattern} define la forma del anillo, las capas horizontal y vertical (\texttt{M6}/\texttt{M5}) y el ancho y espaciado de los segmentos.
+Además, \texttt{set\_pg\_strategy} une el patrón de anillo con la región creada y con las redes \texttt{VDD}/\texttt{VSS}.
+Finalmente, \texttt{compile\_pg -strategies ring} es el comando que efectivamente construye la geometría del anillo en el diseño, aplicando la estrategia definida \cite{synopsys_icc2}.
+
+La Figura \ref{fig:powerplan-a-anillo-pg} muestra el anillo de \texttt{VDD}/\texttt{VSS} construido alrededor del borde del \textit{core}, rodeando las celdas posicionadas en el floorplan.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/2a.png}
+  \caption{Anillo de potencia y tierra.}
+  \label{fig:powerplan-a-anillo-pg}
+\end{figure}
+
+\inciso{
+  Continúe ejecutando los comandos del script hasta la línea 51 correspondiente a \texttt{compile\_pg -strategies \{S\_default\_vddvss\}}.
+  Incluya un resumen sobre la función de los comandos ejecutados y una captura de pantalla que muestre lo ejecutado.
+}
+\begin{lstlisting}[language=tcl]
+create_pg_mesh_pattern P_top_two \
+  -layers { \
+    { {horizontal_layer: M7} {width: 0.2} {spacing: interleaving} {pitch: 30} {offset: 0.856} {trim : true} } \
+    { {vertical_layer: M6}   {width: 0.2} {spacing: interleaving} {pitch: 30} {offset: 6.08}  {trim : true} } \
+    }
+
+set_pg_strategy S_default_vddvss \
+  -core \
+  -pattern   { {name: P_top_two} {nets:{VSS VDD}} } \
+  -extension { {{stop:design_boundary_and_generate_pin}} }
+
+compile_pg -strategies {S_default_vddvss}
+\end{lstlisting}
+
+En primer lugar, \texttt{create\_pg\_mesh\_pattern} define un patrón de malla (denotado como \texttt{P\_top\_two}) con dos capas: una horizontal en \texttt{M7} y una vertical en \texttt{M6}, cada una con su ancho, \textit{pitch} (separación entre líneas) y \textit{offset}; el espaciado \texttt{interleaving} indica que las líneas se reparten de forma equidistante entre sí.
+
+Después, se ejecuta \texttt{set\_pg\_strategy}, que coloca ese patrón sobre el área del \textit{core} para las redes \texttt{VDD}/\texttt{VSS}, y la opción \texttt{-extension} con \texttt{stop: design\_boundary\_and\_generate\_pin} hace que las líneas de la malla se extiendan hasta el borde del diseño y generen pines ahí.
+Al igual que en el inciso anterior, \texttt{compile\_pg} es el comando que implementa esta estrategia, al construir la malla sobre el anillo ya existente \cite{synopsys_icc2}.
+
+La Figura \ref{fig:powerplan-b-vdd-vss} muestra la malla de \texttt{M6}/\texttt{M7} (líneas amarillas) con el anillo de potencia y tierra construido en el inciso anterior.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/2b.png}
+  \caption{Redes \texttt{VDD} y \texttt{VSS}.}
+  \label{fig:powerplan-b-vdd-vss}
+\end{figure}
+
+\inciso{
+  Continúe ejecutando los comandos del script hasta la línea 59 (\texttt{compile\_pg -strategies std\_rail\_1}).
+  Incluya un resumen sobre la función de los comandos ejecutados y una captura de pantalla que muestre lo ejecutado.
+}
+\begin{lstlisting}[language=tcl]
+set_virtual_pad -net VSS -coordinate {-5 -5} -layer M6
+set_virtual_pad -net VDD -coordinate {265 265} -layer M6
+
+create_pg_std_cell_conn_pattern std_rail_conn1 -rail_width 0.094 -layers M1
+
+set_pg_strategy std_rail_1 -pattern {{name : std_rail_conn1} {nets: "VDD VSS"}} -core
+
+compile_pg -strategies std_rail_1
+\end{lstlisting}
+
+Para comenzar, \texttt{set\_virtual\_pad} crea pads virtuales de \texttt{VSS} y \texttt{VDD} en coordenadas específicas sobre la capa \texttt{M6}, que actúan como fuentes de tensión para el análisis de la red de potencia (con \texttt{analyze\_power\_plan}).
+A partir de lo anterior, \texttt{create\_pg\_std\_cell\_conn\_pattern} define un patrón de rieles de conexión para celdas estándar (\texttt{std\_rail\_conn1}), con un ancho de riel establecido sobre la capa \texttt{M1} (pines de \texttt{VDD}/\texttt{VSS}).
+Después, \texttt{set\_pg\_strategy} instancia ese patrón sobre el \textit{core} para ambas redes y \texttt{compile\_pg} construye finalmente los rieles, al conectar cada fila de celdas estándar mediante vías \cite{synopsys_icc2}.
+
+La Figura \ref{fig:powerplan-c-vista-completa} muestra el chip completo con los rieles ya construidos sobre cada fila de celdas estándar, mientras que la Figura \ref{fig:powerplan-c-detalle} muestra un zoom donde se distinguen individualmente los rieles de \texttt{VDD} y \texttt{VSS}.
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/2c_1.png}
+    \caption{Vista completa del diseño.}
+    \label{fig:powerplan-c-vista-completa}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/2c_2.png}
+    \caption{Vista detallada de los rieles.}
+    \label{fig:powerplan-c-detalle}
+  \end{subfigure}
+  \caption{Rieles de celdas estándar.}
+  \label{fig:powerplan-c-rieles}
+\end{figure}

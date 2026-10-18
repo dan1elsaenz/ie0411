@@ -1,0 +1,58 @@
+% Listings
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Código}
+\captionsetup[lstlisting]{
+  labelfont=bf,
+  labelsep=midsep,
+}
+\lstdefinestyle{toolreport}{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gris},
+  stringstyle=\color{grafito},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=tb,
+  framerule=0.8pt,
+  rulecolor=\color{black},
+  framesep=6pt,
+  framexleftmargin=8pt,
+  framexrightmargin=8pt,
+  backgroundcolor=\color{black!3},
+  numbers=none,
+  showstringspaces=false,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+  captionpos=b,
+}
+\lstset{style=toolreport}
+
+% Entorno inciso
+\usepackage[most]{tcolorbox}
+% Contador
+\newcounter{inciso}[section]
+\renewcommand{\theinciso}{\alph{inciso}}
+% Estilo del inciso
+\newtcolorbox{incisobox}{
+  enhanced,
+  sharp corners,
+  colback=white,
+  colframe=black,
+  boxrule=0pt,
+  frame hidden,
+  borderline west={2pt}{0pt}{black},
+  left=10pt,
+  right=0pt,
+  top=4pt,
+  bottom=4pt,
+}
+% Comando
+\newcommand{\inciso}[1]{%
+  \refstepcounter{inciso}%
+  \addcontentsline{toc}{subsection}{Inciso \theinciso}
+  \begin{incisobox}
+    \textbf{\theinciso)} #1
+  \end{incisobox}
+}

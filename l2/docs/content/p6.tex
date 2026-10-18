@@ -1,0 +1,23 @@
+% =============================================================================
+% p6.tex
+% Retroalimentación
+% =============================================================================
+
+\section{Retroalimentación}
+
+\inciso{
+  Incluya comentarios sobre cómo se podría mejorar la guía actual del laboratorio.
+}
+
+En la sección de CTS, la guía define la regla de \textit{routing} del reloj con el nombre \texttt{ROUTE\_RULES\_1}, pero luego la utiliza como \texttt{CLK\_SPACING} en \texttt{set\_clock\_routing\_rules}, lo cual es inconsistente y puede confundir a quien sigue la guía por primera vez.
+Sería conveniente corregir el nombre en la definición como se muestra a continuación:
+
+\begin{lstlisting}
+- create_routing_rule ROUTE_RULES_1 \
++ create_routing_rule CLK_SPACING \
+    -widths {M3 0.2 M4 0.2 } \
+    -spacings {M3 0.42 M4 0.63 }
+\end{lstlisting}
+
+Por otro lado, en el \textit{IR Drop}, el comando \texttt{analyze\_power\_plan} reporta una caída de tensión de \SI{0}{mV} para ambas redes, puesto que la guía no incluye un paso para anotar actividad de conmutación antes de ejecutarlo, por lo que el resultado no es representativo, así como que la corriente que circula sobre la malla es nula.
+El profesor comentó esto y mencionó que se podía dejar así, pues es un problema conocido al ejecutar el flujo.
