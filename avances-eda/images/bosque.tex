@@ -1,0 +1,97 @@
+% =============================================================================
+% bosque.tex
+% =============================================================================
+
+\begin{tikzpicture}[
+    x=1.33cm, y=0.85cm,
+    nodo/.style={circle, minimum size=0.5cm, inner sep=0pt, font=\scriptsize, line width=0.8pt},
+    inicio/.style={nodo, draw=AzulUCR, fill=white},
+    fin/.style={nodo, draw=black, fill=white},
+    medio/.style={nodo, draw=black!75, fill=black!75, text=white},
+    arista/.style={black!70, line width=0.6pt, arrows={-Latex[length=1.6mm, width=1.2mm]}},
+    peso/.style={midway, fill=white, inner sep=0.6pt, font=\tiny},
+    j/.style={nodo, draw=VerdeUCR!60!black, fill=VerdeUCR},
+    k/.style={nodo, draw=black!75, fill=black!75, text=white},
+    l/.style={nodo, draw=red!70!black, fill=red!70!black, text=white},
+    aj/.style={arista, VerdeUCR!60!black},
+    ak/.style={arista, black!75},
+    al/.style={arista, red!70!black},
+  ]
+
+  % ---------------------------------------------------------------------------
+  % (a) Grafo STA
+  % ---------------------------------------------------------------------------
+  \node[inicio] (A) at (0, 0) {A};
+  \node[inicio] (B) at (0, -1) {B};
+  \node[inicio] (C) at (0, -2) {C};
+  \node[medio] (D) at (1, 0) {D};
+  \node[medio] (E) at (1, -1) {E};
+  \node[medio] (F) at (1, -2) {F};
+  \node[medio] (G) at (2, 0) {G};
+  \node[medio] (H) at (2, -1) {H};
+  \node[medio] (I) at (2, -2) {I};
+  \node[fin] (J) at (3, 0) {J};
+  \node[fin] (K) at (3, -1) {K};
+  \node[fin] (L) at (3, -2) {L};
+
+  \draw[arista] (A) -- node[peso] {4} (D);
+  \draw[arista] (A) -- node[peso] {1} (E);
+  \draw[arista] (B) -- node[peso] {2} (E);
+  \draw[arista] (C) -- node[peso] {4} (E);
+  \draw[arista] (C) -- node[peso] {3} (F);
+  \draw[arista] (D) -- node[peso] {3} (G);
+  \draw[arista] (E) -- node[peso] {4} (H);
+  \draw[arista] (F) -- node[peso] {6} (I);
+  \draw[arista] (F) -- node[peso, pos=0.35] {5} (K);
+  \draw[arista] (G) -- node[peso] {2} (J);
+  \draw[arista] (G) -- node[peso] {3} (K);
+  \draw[arista] (H) -- node[peso, fill=none, right=1pt] {1} (G);
+  \draw[arista] (H) -- node[peso] {2} (K);
+  \draw[arista] (I) -- node[peso] {1} (L);
+
+  \node[font=\scriptsize] at (1.5, -3.6) {(a) Grafo STA con pesos};
+
+  % ---------------------------------------------------------------------------
+  % (b) Bosque de caminos más cortos
+  % ---------------------------------------------------------------------------
+  \begin{scope}[xshift=6.7cm]
+    \node[k] (bA) at (0, 0) {A/7};
+    \node[k] (bB) at (0, -1) {B/8};
+    \node[k] (bC) at (0, -2) {C/8};
+    \node[j] (bD) at (1, 0) {D/5};
+    \node[k] (bE) at (1, -1) {E/6};
+    \node[k] (bF) at (1, -2) {F/5};
+    \node[j] (bG) at (2, 0) {G/2};
+    \node[k] (bH) at (2, -1) {H/2};
+    \node[l] (bI) at (2, -2) {I/1};
+    \node[j] (bJ) at (3, 0) {J/0};
+    \node[k] (bK) at (3, -1) {K/0};
+    \node[l] (bL) at (3, -2) {L/0};
+
+    \draw[aj] (bD) -- (bG);
+    \draw[aj] (bG) -- (bJ);
+    \draw[ak] (bA) -- (bE);
+    \draw[ak] (bB) -- (bE);
+    \draw[ak] (bC) -- (bF);
+    \draw[ak] (bE) -- (bH);
+    \draw[ak] (bH) -- (bK);
+    \draw[ak] (bF) -- (bK);
+    \draw[al] (bI) -- (bL);
+
+    \node[font=\scriptsize] at (1.5, -3.6) {(b) Bosque de caminos más cortos};
+  \end{scope}
+
+  % ---------------------------------------------------------------------------
+  % Leyendas (entre cada panel y su título)
+  % ---------------------------------------------------------------------------
+  \node[font=\tiny, inner sep=0pt] at (1.5, -2.8) {%
+    \tikz[baseline=-0.5ex]\node[inicio, minimum size=0.3cm] {};\ Startpoint\hspace{1em}%
+    \tikz[baseline=-0.5ex]\node[fin, minimum size=0.3cm] {};\ Endpoint};
+
+  \begin{scope}[xshift=6.7cm]
+    \node[font=\tiny, inner sep=0pt] at (1.5, -2.8) {%
+      \tikz[baseline=-0.5ex]\node[j, minimum size=0.3cm] {};\ Raíz J\hspace{1em}%
+      \tikz[baseline=-0.5ex]\node[k, minimum size=0.3cm] {};\ Raíz K\hspace{1em}%
+      \tikz[baseline=-0.5ex]\node[l, minimum size=0.3cm] {};\ Raíz L};
+  \end{scope}
+\end{tikzpicture}

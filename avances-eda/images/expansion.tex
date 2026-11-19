@@ -1,0 +1,84 @@
+% =============================================================================
+% expansion.tex
+% =============================================================================
+
+\begin{tikzpicture}[
+    x=0.66cm, y=0.76cm,
+    nodo/.style={circle, minimum size=0.42cm, inner sep=0pt, font=\scriptsize, line width=0.8pt},
+    medio/.style={nodo, draw=black!75, fill=black!75, text=white},
+    inicio/.style={nodo, draw=AzulUCR, fill=white, text=AzulUCR},
+    fin/.style={nodo, draw=black!75, fill=white},
+    entrada/.style={draw, rounded corners=2pt, minimum width=0.7cm, minimum height=0.5cm, inner sep=1pt, font=\scriptsize, line width=0.8pt},
+    suf/.style={AzulUCR!70!black, line width=0.8pt, arrows={-Latex[length=1.5mm, width=1.1mm]}},
+    dev/.style={red!70!black, line width=0.8pt, arrows={-Latex[length=1.5mm, width=1.1mm]}},
+    camino/.style={AzulUCR!80, line width=2pt, arrows={-Latex[length=2mm, width=2.5mm]}},
+    etiqueta/.style={font=\tiny, anchor=south},
+  ]
+
+  % Camino AEHK
+  \node[inicio] (A) at (0, 0) {A};
+  \node[medio] (D) at (1.35, 0) {D};
+  \node[medio] (G1) at (2.7, 0) {G};
+  \node[medio] (E1) at (1.35, -0.9) {E};
+  \node[medio] (H1) at (2.7, -0.9) {H};
+  \node[fin] (K1) at (4.05, -0.9) {K};
+  \draw[dev] (A) -- (D);
+  \draw[suf] (A) -- (E1);
+  \draw[suf] (E1) -- (H1);
+  \draw[suf] (H1) -- (K1);
+  \draw[dev] (H1) -- (G1);
+
+  % Camino BEHK
+  \node[inicio] (B) at (0, -2.5) {B};
+  \node[medio] (E2) at (1.35, -2.5) {E};
+  \node[medio] (H2) at (2.7, -2.5) {H};
+  \node[fin] (K2) at (4.05, -2.5) {K};
+  \node[medio] (G2) at (2.7, -1.6) {G};
+  \draw[suf] (B) -- (E2);
+  \draw[suf] (E2) -- (H2);
+  \draw[suf] (H2) -- (K2);
+  \draw[dev] (H2) -- (G2);
+
+  % Camino CFK
+  \node[inicio] (C) at (0, -4.1) {C};
+  \node[medio] (F) at (1.35, -4.1) {F};
+  \node[medio] (I) at (2.7, -4.1) {I};
+  \node[medio] (E3) at (1.35, -3.3) {E};
+  \node[fin] (K3) at (4.05, -3.3) {K};
+  \draw[suf] (C) -- (F);
+  \draw[dev] (C) -- (E3);
+  \draw[dev] (F) -- (I);
+  \draw[suf] (F) -- (K3);
+
+  % Entradas de los niveles
+  \node[font=\tiny\bfseries] at (6.7, 0.5) {Nivel 0};
+  \node[font=\tiny\bfseries] at (8.1, 0.5) {Nivel 1};
+
+  \node[entrada] (pA) at (6.7, -0.9) {$e_{\varnothing A}$};
+  \node[entrada] (pB) at (6.7, -2.5) {$e_{\varnothing B}$};
+  \node[entrada] (pC) at (6.7, -4.1) {$e_{\varnothing C}$};
+  \node[entrada] (AD) at (8.1, -0.45) {$e_{AD}$};
+  \node[entrada] (HG1) at (8.1, -1.35) {$e_{HG}$};
+  \node[entrada] (HG2) at (8.1, -2.5) {$e_{HG}$};
+  \node[entrada] (CE) at (8.1, -3.65) {$e_{CE}$};
+  \node[entrada] (FI) at (8.1, -4.55) {$e_{FI}$};
+
+  \draw[dev] (pA.east) -- (AD.west);
+  \draw[dev] (pA.east) -- (HG1.west);
+  \draw[dev] (pB.east) -- (HG2.west);
+  \draw[dev] (pC.east) -- (CE.west);
+  \draw[dev] (pC.east) -- (FI.west);
+
+  % Flechas y etiquetas de camino
+  \foreach \y/\t in {-0.9/AEHK, -2.5/BEHK, -4.1/CFK} {
+    \draw[camino] (4.7, \y) -- (5.75, \y);
+    \node[etiqueta] at (5.2, \y + 0.22) {Path \t};
+  }
+
+  % Leyenda
+  \node[font=\tiny, inner sep=0pt] at (4.1, -5.4) {%
+    \tikz[baseline=-0.5ex]\draw[dev] (0,0) -- (0.5,0);\ Deviation\hspace{1em}%
+    \tikz[baseline=-0.5ex]\draw[suf] (0,0) -- (0.5,0);\ Suffix\hspace{1em}%
+    \tikz[baseline=-0.5ex]\node[inicio, minimum size=0.3cm] {};\ Startpoint\hspace{1em}%
+    \tikz[baseline=-0.5ex]\node[fin, minimum size=0.3cm] {};\ Endpoint};
+\end{tikzpicture}

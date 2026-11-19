@@ -1,0 +1,40 @@
+% =============================================================================
+% 1_problema.tex
+% =============================================================================
+
+\section{Problema}
+
+\begin{frame}{GBA vs. PBA}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{fig1_trade-off.pdf}
+        \caption{Compromiso entre tiempo de ejecución y pesimismo \cite{guo2021gpu}.}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \textbf{GBA}: Rápido, pero pesimista \cite{bhasker2009sta}.
+        \item \textbf{PBA}: Reduce el pesimismo, pero es $10$--$1000\times$ más lento.
+        \item Los algoritmos paralelos en CPU del estado del arte se estancan cerca de $16$ núcleos.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Retos y alcance}
+  \centering
+  \begin{tabular}{@{}p{0.43\textwidth}p{0.43\textwidth}@{}}
+    \textbf{Reto de PBA en GPU} & \textbf{Solución propuesta} \\
+    \midrule
+    Grafo con patrones irregulares & Repartir el trabajo entre CPU y GPU \\[0.6ex]
+    Caminos se generan dinámicamente & Kernels de búsqueda para GPU \\[0.6ex]
+    Memoria limitada & Estructuras de datos compactas \\
+  \end{tabular}
+
+  \vspace{1em}
+  \begin{recuadro}
+    \textbf{Alcance:} El artículo acelera la \emph{generación de los $k$ caminos más críticos}, el bloque que más tiempo consume en PBA.
+  \end{recuadro}
+\end{frame}

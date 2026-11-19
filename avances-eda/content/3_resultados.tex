@@ -1,0 +1,78 @@
+% =============================================================================
+% 3_resultados.tex
+% =============================================================================
+
+\section{Resultados}
+
+
+\begin{frame}{Montaje experimental}
+  \begin{itemize}
+    \item \textbf{Hardware}: GPU RTX 2080 y $40$ núcleos Xeon.
+    \item \textbf{\emph{Baseline}}: OpenTimer, el analizador PBA en CPU de \cite{huang2015opentimer}.
+    \item \textbf{Circuitos}: Hasta 1,6 millones de compuertas.
+    \item \textbf{Caminos solicitados}: $10$K, $100$K y $1$M.
+    \item \textbf{Parámetro}: MDL.
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}[t]{Aceleración frente a CPU}
+  \vspace*{-1em}
+  \begin{figure}[H]
+    \centering
+    \pgfmathsetlengthmacro{\u}{\linewidth/489}
+    \begin{tikzpicture}[x=\u, y=\u]
+      \node[anchor=south west, inner sep=0] at (0,0)
+        {\includegraphics[width=\linewidth]{tabla_resultados.pdf}};
+      % Resalta leon2: compuertas (1,6 M) y aceleración 543x con MDL = 15
+      \draw[red!70!black, very thick, rounded corners=2pt]
+        (112,104.5) rectangle (148,114.5);
+      \draw[red!70!black, very thick, rounded corners=2pt]
+        (370,104.5) rectangle (396,114.5);
+    \end{tikzpicture}
+    \caption{Tiempo de ejecución (ms) de OpenTimer y de la GPU con distintos MDL, Tabla II de \cite{guo2021gpu}.}
+  \end{figure}
+  \vspace{-0.8em}
+
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item Hasta \textbf{543$\times$} de aceleración con MDL = 15, contra $1$ núcleo.
+    \item Evaluación en circuitos de hasta \textbf{1,6 millones de compuertas}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Precisión de los caminos críticos}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig5_exactitud.pdf}
+    \caption{Error absoluto máximo respecto a OpenTimer en cuatro circuitos según el nivel de desviación \cite{guo2021gpu}.}
+  \end{figure}
+  \vspace{-0.6em}
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item El error de \emph{slack} disminuye al aumentar el MDL, para distintas cantidades de caminos.
+    \item Hacia $\mathrm{MDL} \approx 10$ tiende a $0$ ($99.9$~\% de coincidencia). Con $15$ niveles los reportes coinciden.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Escalabilidad frente a núcleos de CPU}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{figure}[H]
+        \centering
+        \includegraphics[height=4.2cm]{fig6_escalabilidad_leon2.pdf}
+        \caption{Speed-up en leon2 según los núcleos de CPU del \emph{baseline} \cite{guo2021gpu}.}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{itemize}
+        \item El \emph{baseline} satura cerca de $16$ núcleos.
+        \item Con $40$ núcleos sigue siendo $25$--$45\times$ más rápida ($44.88\times$ en leon2).
+        \item \textbf{1 CPU + 1 GPU supera a 40 CPUs}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}

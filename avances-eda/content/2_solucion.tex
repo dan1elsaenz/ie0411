@@ -1,0 +1,138 @@
+% =============================================================================
+% 2_solucion.tex
+% =============================================================================
+
+\section{Solución}
+
+\subsection{Flujo del algoritmo}
+
+\begin{frame}{Vista general}
+  \begin{figure}[H]
+    \centering
+    \input{images/flujo}
+    \caption{Flujo del algoritmo, adaptado de \cite{guo2021gpu}.}
+  \end{figure}
+
+  \begin{itemize}
+    \item El ciclo se repite hasta el \emph{maximum deviation level} (MDL), según exactitud y GPU.
+  \end{itemize}
+\end{frame}
+
+\subsection{Estructuras de datos}
+
+\begin{frame}[t]{Bosque de caminos más cortos}
+  \vspace*{-2em}
+  \begin{figure}[H]
+    \centering
+    \input{images/bosque}
+    \vspace{-0.6em}
+    \caption{Grafo STA y su bosque de caminos más cortos, adaptado de \cite{guo2021gpu}.}
+  \end{figure}
+  \vspace{-1.5em}
+
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item Un solo bosque en vez de un árbol por endpoint.
+    \item Cada vértice guarda su distancia al endpoint (\texttt{distances}) y su siguiente vértice (\texttt{forest}).
+    \item Grafo en formato CSR.
+    \item \textit{Algoritmo 1}: Cada vértice recorre $G^-$ (entrantes) y propaga su distancia con \texttt{atomicMin}.
+  \end{itemize}
+  \mapa{1}
+\end{frame}
+
+\begin{frame}[t]{Representación \textit{suffix} y \textit{deviation}}
+  \vspace{-0.5cm}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{figure}[H]
+        \centering
+        \input{images/expansion}
+        \caption{Expansión del nivel 0 al nivel 1 \cite{guo2021gpu}.}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Un camino se guarda como un camino más corto más desviaciones.
+        \item \textcolor{AzulUCR}{\textbf{Suffix edges}}: Aristas del bosque. \textcolor{red!70!black}{\textbf{Deviation edges}}: Todas las demás.
+        \item El nivel 0 es el camino más corto de cada startpoint ($e_{\varnothing A}$, $e_{\varnothing B}$, $e_{\varnothing C}$).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \mapa{1}
+\end{frame}
+
+\subsection{Expansión por niveles}
+
+\begin{frame}[t]{Look-ahead}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \small
+      Antes de expandir, cada hilo calcula dónde escribirá sus hijos en el nivel siguiente.
+      \begin{enumerate}
+        \item \textbf{Contar} (\textit{Algoritmo 2}): Cada hilo cuenta las desviaciones posibles hacia adelante: $[2,1,2]$.
+        \item \textbf{Escanear} (prefix-sum): $[2,3,5]$. Cada valor es el fin del rango del hilo; el último es el tamaño del nivel siguiente.
+      \end{enumerate}
+      Al expandir, cada hilo ya sabe dónde escribir.
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{figure}[H]
+        \centering
+        \input{images/lookahead}
+        \caption{Look-ahead del nivel 0 al nivel 1.}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \mapa{2}
+\end{frame}
+
+\begin{frame}[t]{Expansión entre niveles y slack}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \small
+      \textit{Algoritmo 3}: Un hilo por \textit{deviation edge} del nivel actual.
+      \begin{enumerate}
+        \item \textbf{Recorrer}: Desde el vértice final de su desviación hasta el endpoint.
+        \item \textbf{Desviar}: En cada vértice recorre $G^+$ (salientes). Cada arista que no es del bosque crea un hijo.
+        \item \textbf{Escribir}: Cada hijo guarda su \texttt{parent} y su slack en el rango del hilo.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{recuadro}
+        \small
+        \textbf{Slack del hijo}
+
+        {\footnotesize
+        \[
+          \mathrm{slack}_{hijo} = \mathrm{slack}_{padre} + \underbrace{d(u) + w(v,u) - d(v)}_{\text{\scriptsize $\text{penalización} \geq 0$}}
+        \]}
+        {\footnotesize $v \to u$ es la arista de desviación, $w$ su peso y $d$ la distancia del bosque.\par}
+      \end{recuadro}
+    \end{column}
+  \end{columns}
+  \mapa{3}
+\end{frame}
+
+\subsection{Extracción de resultados}
+
+\begin{frame}[c]{Compresión y recuperación de caminos}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \small
+      Las dos etapas se ejecutan en la CPU.
+      \begin{itemize}
+        \item \textbf{Compresión}: El nivel nuevo crece hasta $O(d\, f_{out}^{max})$ veces. Se ordena por slack y se conservan los $k$ más críticos.
+        \item \textbf{Recuperación}: Se mezclan todos los niveles y, por cada entrada, se sigue \texttt{parent} hacia atrás para obtener sus desviaciones.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{figure}[H]
+        \centering
+        \input{images/recuperacion}
+        \caption{Recuperación de $CEHK$.}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \mapa[5]{4}
+\end{frame}
