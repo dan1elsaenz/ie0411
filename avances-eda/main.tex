@@ -1,0 +1,59 @@
+% =============================================================================
+% main.tex
+% =============================================================================
+
+\documentclass{presentacion}
+
+\input{config.tex}
+
+% Referencias bibliográficas
+\addbibresource{references.bib}
+
+\university{IE0411 – Diseño VLSI}
+\faculty{Escuela de Ingeniería Eléctrica}
+\DTMsavedate{fecha}{2026-11-19} % YYYY-MM-DD
+
+\title{GPU-accelerated Path-based Timing Analysis}
+\subtitle{Avances en EDA}
+\date{\DTMusedate{fecha}}
+
+% Autores
+\addauthor{Daniel Sáenz Obando}
+\addauthor{Brandon Jiménez Campos}
+
+%%
+% Inicio del documento
+%%
+\begin{document}
+
+% Portada
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+  % Referencia del artículo
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south, yshift=0.5cm, text width=0.85\paperwidth, align=center,
+          font=\scriptsize, text=black!60] at (current page.south) {%
+      G. Guo, T.-W. Huang, Y. Lin y M. Wong, «GPU-accelerated Path-based Timing Analysis»,\\
+      \emph{58th ACM/IEEE Design Automation Conference (DAC)}, 2021.
+      \href{https://doi.org/10.1109/DAC18074.2021.9586316}{doi:10.1109/DAC18074.2021.9586316}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+% Índice
+\begin{frame}{Índice}
+  \tableofcontents
+\end{frame}
+
+% Contenido
+\input{content/1_problema}
+\input{content/2_solucion}
+\input{content/3_resultados}
+\input{content/4_cierre}
+
+% Referencias
+\begin{frame}[allowframebreaks]{Referencias}
+  \printbibliography[heading=none]
+\end{frame}
+
+\end{document}
