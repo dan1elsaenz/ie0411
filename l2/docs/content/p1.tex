@@ -1,0 +1,219 @@
+% =============================================================================
+% p1.tex
+% Floorplan
+% =============================================================================
+
+\section{Floorplan}
+
+\inciso{
+  Ejecute los comandos de la sección \texttt{LOAD DESIGN} del script \texttt{floorplan.tcl}.
+  Incluya un resumen sobre la función de los comandos ejecutados hasta el momento e incluya una captura de pantalla de lo que muestra la interfaz gráfica de ICC2.
+}
+
+\begin{lstlisting}[language=tcl]
+set gate_verilog "${LAB1_RESULTS_DIR}/${DESIGN}.postcompile.gate.v"
+read_verilog -top $DESIGN $gate_verilog
+current_design $DESIGN
+
+set SDC_FILE "${LAB2_DIR}/scripts/fpu.sdc"
+read_sdc $SDC_FILE
+\end{lstlisting}
+
+Primero se define, mediante \texttt{set}, la ruta al netlist sintetizado en el laboratorio 1 (\texttt{gate\_verilog}) y luego se carga con \texttt{read\_verilog}.
+Para ello, se indica el módulo de nivel superior mediante \texttt{-top}; después \texttt{current\_design} fija ese diseño como el bloque actual sobre el que van a operar los comandos siguientes.
+Finalmente, se define la ruta al archivo \texttt{fpu.sdc} y \texttt{read\_sdc} aplica esas restricciones de temporización, que son necesarias para que las etapas posteriores de floorplan y optimización tengan la información de reloj y de timing \cite{synopsys_icc2}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/1a.png}
+  \caption{Carga del diseño en ICC2.}
+  \label{fig:floorplan-a-load-design}
+\end{figure}
+
+Como se observa en la Figura \ref{fig:floorplan-a-load-design}, al finalizar estos comandos ICC2 reconoce el netlist como diseño activo, pero como todavía no existe floorplan ni chip, el visualizador de \textit{layout} solo muestra celdas estándar de la librería.
+
+\inciso{
+  Ejecute los comandos de la sección \texttt{SCENARIO CREATION} del script \texttt{floorplan.tcl}.
+  Incluya un resumen sobre la función de los comandos ejecutados hasta el momento, apoyándose en las entradas de manual de la herramienta (comando \texttt{man}).
+}
+\begin{lstlisting}[language=tcl]
+remove_corners -all
+remove_modes -all
+remove_scenarios -all
+
+create_corner slow
+create_corner fast
+
+read_parasitic_tech -tlup $TLUPLUS_MAX_FILE -layermap $MAP_FILE -name tlup_max
+read_parasitic_tech -tlup $TLUPLUS_MIN_FILE -layermap $MAP_FILE -name tlup_min
+
+set_parasitics_parameters -early_spec tlup_min -late_spec tlup_min -corners {fast}
+set_parasitics_parameters -early_spec tlup_max -late_spec tlup_max -corners {slow}
+
+create_mode func
+current_mode func
+create_scenario -mode func -corner fast -name func_fast
+create_scenario -mode func -corner slow -name func_slow
+
+current_scenario func_fast
+read_sdc $SDC_FILE
+
+current_scenario func_slow
+read_sdc $SDC_FILE
+
+save_block -as ${DESIGN}_1_imported
+\end{lstlisting}
+
+Primero se eliminan los corners, modos y escenarios previamente definidos, mediante los comandos \texttt{remove\_corners}, \texttt{remove\_modes}, \texttt{remove\_scenarios} con \texttt{-all} para partir de un estado limpio.
+Luego, \texttt{create\_corner} crea dos \textit{corners} (\texttt{fast} y \texttt{slow}) que representan distintas condiciones de operación de PVT.
+Asimismo, \texttt{read\_parasitic\_tech} carga los modelos de parásitos TLUPlus (caso máximo y mínimo), usados para estimar la resistencia y capacitancia del \textit{routing} y \texttt{set\_parasitics\_parameters} relaciona cada modelo con su \textit{corner} respectivo mediante \texttt{-early\_spec}/\texttt{-late\_spec}.
+Después, \texttt{create\_mode} define un modo funcional (\texttt{func}) y \texttt{current\_mode} lo activa; \texttt{create\_scenario} combina cada \textit{corner} con ese modo para formar los escenarios \texttt{func\_fast} y \texttt{func\_slow}, sobre los que correrán los análisis multi-corner/multi-modo.
+Cada escenario se activa con \texttt{current\_scenario} y se le aplican las mismas restricciones de temporización con \texttt{read\_sdc}, de modo que ambos escenarios comparten el SDC.
+Finalmente, \texttt{save\_block} guarda el diseño en este punto \cite{synopsys_icc2}.
+
+\inciso{
+  Ejecute los comandos de la sección \texttt{LAYER ATTRIBUTES} del script \texttt{floorplan.tcl}.
+  Incluya un resumen de lo ejecutado.
+}
+\begin{lstlisting}[language=tcl]
+set_attribute [get_layers M1] routing_direction vertical
+set_attribute [get_layers M2] routing_direction horizontal
+set_attribute [get_layers M3] routing_direction vertical
+set_attribute [get_layers M4] routing_direction horizontal
+set_attribute [get_layers M5] routing_direction vertical
+set_attribute [get_layers M6] routing_direction horizontal
+set_attribute [get_layers M7] routing_direction vertical
+set_attribute [get_layers M8] routing_direction horizontal
+set_attribute [get_layers M9] routing_direction vertical
+set_attribute [get_layers MRDL] routing_direction horizontal
+
+create_track_pattern -layer M1 -site unit -type uniform \
+            -direction vertical -offsets { 0.037 } -spacing 0.074 \
+            -mask_pattern { mask_one mask_two }
+\end{lstlisting}
+
+\texttt{set\_attribute} asigna la dirección de \textit{routing} a cada capa de metal, alternando entre vertical y horizontal.
+Este es el estándar en diseño físico, puesto que evita que el \textit{routing} de capas consecutivas compita por el mismo sentido y reduce la congestión.
+Luego, \texttt{get\_layers} se usa para seleccionar cada capa por nombre antes de asignarle el atributo.
+Al final, \texttt{create\_track\_pattern} define el \textit{grid} de \textit{tracks} de M1 (\textit{offset} y espaciado, además del patrón de máscaras), que establece las posiciones sobre las que se alinearán los pines y las rutas de esa capa \cite{synopsys_icc2}.
+
+\inciso{
+  Ejecute el comando \texttt{initialize\_floorplan} del script.
+  Incluya una explicación del comando y una captura de pantalla del resultado.
+}
+\begin{lstlisting}[language=tcl]
+initialize_floorplan \
+  -flip_first_row true \
+  -boundary {{0 0} {250 250}} \
+  -core_offset {15 15 15 15}
+\end{lstlisting}
+
+\texttt{initialize\_floorplan} crea la geometría física del floorplan; es decir, define el área del \textit{die} y del \textit{core} del diseño, dentro del cual se ubicarán las celdas estándar.
+En este caso, se especifica directamente el \texttt{-boundary} (un rectángulo de \SI{250}{\micro\meter} por \SI{250}{\micro\meter}) y un \texttt{-core\_offset} de \SI{15}{\micro\meter} en los cuatro lados, que separa el borde del \textit{core} del borde del \textit{die} (espacio para el anillo de potencia).
+La opción \texttt{-flip\_first\_row true} alterna la orientación de la primera fila de celdas estándar, de forma que filas consecutivas compartan el riel de \texttt{VDD}/\texttt{GND} \cite{synopsys_icc2}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/1d.png}
+  \caption{Resultado de \texttt{initialize\_floorplan}.}
+  \label{fig:floorplan-d-initialize-floorplan}
+\end{figure}
+
+La Figura \ref{fig:floorplan-d-initialize-floorplan} muestra el rectángulo exterior correspondiente al \textit{die} y el rectángulo interior correspondiente al \textit{core}, separados por el \texttt{-core\_offset} especificado.
+
+\inciso{
+  Experimente ejecutando \texttt{initialize\_floorplan} con otras opciones.
+  Incluya al menos dos formas alternativas de floorplan.
+}
+\begin{lstlisting}[language=tcl]
+# Forma T
+initialize_floorplan \
+  -shape T \
+  -side_ratio {1 1 1 1 1 1} \
+  -core_offset {15 15 15 15} \
+  -coincident_boundary false \
+  -flip_first_row true
+
+# Forma L
+initialize_floorplan \
+  -shape L \
+  -side_ratio {1 2 1 1} \
+  -core_offset {15 15 15 15} \
+  -coincident_boundary false \
+  -flip_first_row true
+\end{lstlisting}
+
+Además de un floorplan rectangular, \texttt{initialize\_floorplan} permite construir diferentes formas mediante la opción \texttt{-shape} (\texttt{R}, \texttt{L}, \texttt{T} o \texttt{U}), donde \texttt{-side\_ratio} controla la proporción de cada lado de la figura resultante.
+Al usar una forma con más de cuatro lados, es necesario fijar \texttt{-coincident\_boundary false} para que el \textit{die} conserve un borde rectangular simple \cite{synopsys_icc2}.
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/1e1.png}
+    \caption{Forma T.}
+    \label{fig:floorplan-e-alt-t}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/1e2.png}
+    \caption{Forma L.}
+    \label{fig:floorplan-e-alt-l}
+  \end{subfigure}
+  \caption{Formas alternativas de floorplan.}
+  \label{fig:floorplan-e-alternativas}
+\end{figure}
+
+La Figura \ref{fig:floorplan-e-alternativas} muestra los dos floorplans alternativos generados: uno con forma de T y otro con forma de L, ambos con el mismo \texttt{-core\_offset} que el floorplan rectangular original.
+
+\inciso{
+  Ejecute el comando \texttt{place\_pins} del script.
+  Incluya una explicación de lo que hace el comando y una captura de pantalla del resultado.
+}
+\begin{lstlisting}[language=tcl]
+place_pins -ports [get_ports *]
+\end{lstlisting}
+
+\texttt{place\_pins} asigna la posición física de los pines del diseño sobre el borde del \textit{core}.
+Para ello, primero realiza un \textit{routing} global aproximado desde cada puerto hacia su destino y luego ubica cada pin en una posición legal sobre el \textit{grid} de \textit{tracks} definido, según la tecnología \cite{synopsys_icc2}.
+En este caso se usó \texttt{-ports [get\_ports *]} para colocar los pines de todos los puertos del diseño.
+La Figura \ref{fig:floorplan-f-place-pins} muestra los pines distribuidos a lo largo de los cuatro bordes del \textit{die}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/1f.png}
+  \caption{Resultado de \texttt{place\_pins}.}
+  \label{fig:floorplan-f-place-pins}
+\end{figure}
+
+\inciso{
+  Ejecute los demás comandos del script \texttt{floorplan.tcl}.
+  Incluya un resumen sobre la función de los comandos ejecutados y una captura de pantalla del progreso.
+}
+\begin{lstlisting}[language=tcl]
+create_net -power $NDM_POWER_NET
+create_net -ground $NDM_GROUND_NET
+
+connect_pg_net -net $NDM_POWER_NET [get_pins -hierarchical "*/VDD"]
+connect_pg_net -net $NDM_GROUND_NET [get_pins -hierarchical "*/VSS"]
+
+create_placement -floorplan -timing_driven
+legalize_placement
+
+save_block -as ${DESIGN}_2_floorplan
+\end{lstlisting}
+
+Los comandos restantes terminan el floorplan inicial: \texttt{create\_net} crea las \textit{nets} de potencia (\texttt{VDD}) y tierra (\texttt{VSS}), que luego \texttt{connect\_pg\_net} conecta a todos los pines \texttt{VDD}/\texttt{VSS} de las celdas del diseño (mediante \texttt{get\_pins -hierarchical}).
+Esto establece la conexión de alimentación antes de construir la malla física de potencia en la siguiente etapa.
+
+\texttt{create\_placement -floorplan -timing\_driven} realiza un \textit{placement} preliminar, orientado a temporización, de todas las celdas estándar dentro del \textit{core}; \texttt{legalize\_placement} ajusta esas posiciones a sitios legales del \textit{grid} de filas \cite{synopsys_icc2}.
+Finalmente, \texttt{save\_block} guarda el estado del diseño como un nuevo \textit{checkpoint}.
+La Figura \ref{fig:floorplan-g-comandos-restantes} muestra el resultado.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/1g.png}
+  \caption{Resultado de los comandos restantes de \texttt{floorplan.tcl}.}
+  \label{fig:floorplan-g-comandos-restantes}
+\end{figure}

@@ -1,0 +1,173 @@
+% =============================================================================
+% p4.tex
+% CTS
+% =============================================================================
+
+\section{CTS}
+
+\inciso{
+  Ejecute los comandos del script \texttt{cts.tcl} hasta la línea 12 (\texttt{clock\_opt}).
+  Incluya un resumen sobre la función de los comandos ejecutados hasta el momento y una captura de pantalla del resultado.
+}
+\begin{lstlisting}[language=tcl]
+create_routing_rule CLK_SPACING \
+  -widths {M3 0.2 M4 0.2 } \
+  -spacings {M3 0.42 M4 0.63 }
+
+set_clock_routing_rules -rules CLK_SPACING -min_routing_layer M2 -max_routing_layer M4
+set_clock_tree_options -target_latency 0.000 -target_skew 0.000
+
+clock_opt
+\end{lstlisting}
+
+Como primer comando, \texttt{create\_routing\_rule} define una regla de \textit{routing} llamada \texttt{CLK\_SPACING}, que fija el ancho y el espaciado mínimo de las redes de reloj en las capas \texttt{M3} y \texttt{M4}.
+Luego, \texttt{set\_clock\_routing\_rules} aplica esa regla a las redes de reloj del diseño y limita el \textit{routing} del árbol a las capas entre \texttt{M2} y \texttt{M4}.
+Después, \texttt{set\_clock\_tree\_options} especifica los objetivos de CTS, que son un \textit{skew} de \SI{0}{ns} y una latencia de \SI{0}{ns}.
+A partir de la configuración anterior, se ejecuta \texttt{clock\_opt}, el cual se encarga de realizar lo siguiente \cite{synopsys_icc2}:
+
+\begin{enumerate}
+  \item Sintetiza y optimiza el árbol de reloj mediante la inserción de \textit{buffers}/inversores para cumplir los objetivos de \textit{skew} y latencia.
+  \item Enruta detalladamente las redes de reloj.
+  \item Vuelve a optimizar el diseño (temporización, DRC, área, potencia y \textit{routability}) considerando las latencias de reloj propagadas y legalizando el \textit{placement} al final.
+\end{enumerate}
+
+La Figura \ref{fig:cts-a-vista-completa} muestra la vista completa del chip con el árbol de reloj distribuido (líneas azules), así como la Figura \ref{fig:cts-a-trazado} a las redes de reloj ya conectadas.
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/4a1.png}
+    \caption{Vista completa del diseño.}
+    \label{fig:cts-a-vista-completa}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/4a2.png}
+    \caption{Trazado del árbol de reloj.}
+    \label{fig:cts-a-trazado}
+  \end{subfigure}
+  \caption{Resultado de \texttt{clock\_opt}.}
+  \label{fig:cts-a-clock-opt}
+\end{figure}
+
+\inciso{
+  Durante la ejecución de \texttt{clock\_opt}, la herramienta imprime varias estadísticas.
+  Revíselas e incluya un resumen de lo ejecutado.
+}
+
+Al finalizar, \texttt{clock\_opt} imprime una tabla de QoR, con las latencias de reloj reales; algunos de sus valores finales se resumen en la Tabla \ref{tab:cts-b-qor}.
+Note que el \texttt{WNS} empeora ligeramente respecto al \textit{placement} (de \SI{0.0251}{ns} a \SI{0.0285}{ns}) y aparece una violación de \textit{hold} en el escenario \texttt{func\_slow}.
+Esto es un efecto típico de la etapa de CTS, puesto que el \textit{skew} introducido por los \textit{buffers} del árbol puede generar pequeñas violaciones de \textit{hold} que antes no existían al usar el reloj ideal.
+El área y el conteo de instancias crecen levemente respecto a \textit{placement}, lo cual evidencia la inserción de las celdas para el reloj.
+
+\begin{table}[htb]
+  \centering
+  \resizebox{\linewidth}{!}{
+  \begin{tblr}{
+    colspec = {cccccccccccc},
+    cell{1}{1} = {font=\bfseries},
+    cell{2}{1} = {font=\bfseries},
+  }
+    \toprule
+    Métrica & \texttt{WNS} (\si{ns}) & \texttt{TNS} (\si{ns}) & \texttt{NSV} & \texttt{WHV} (\si{ns}) & \texttt{THV} (\si{ns}) & \texttt{NHV} & Área (\si{\micro\meter\squared}) & \texttt{InstCnt} & \texttt{BufCnt} & \texttt{InvCnt} & \texttt{Leakage} (\si{pW}) \\
+    \midrule
+    Valor & \num{0.0285} & \num{0.0285} & 1 & \num{0.0007} & \num{0.0007} & 1 & \num{19670.13} & \num{40533} & \num{926} & \num{5757} & \num{7556610.50} \\
+    \bottomrule
+  \end{tblr}
+  }
+  \caption{QoR final de diseño reportado por \texttt{clock\_opt}.}
+  \label{tab:cts-b-qor}
+\end{table}
+
+\inciso{
+  En la interfaz gráfica, genere el mapa del árbol de reloj.
+  Incluya una captura de pantalla del mapa obtenido para su diseño, y discuta brevemente.
+}
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/4c1.png}
+    \caption{Mapa del árbol de reloj.}
+    \label{fig:cts-c-mapa}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/4c2.png}
+    \caption{Leyenda de niveles del árbol.}
+    \label{fig:cts-c-leyenda}
+  \end{subfigure}
+  \caption{Mapa del árbol de reloj.}
+  \label{fig:cts-c-mapa-arbol}
+\end{figure}
+
+La Figura \ref{fig:cts-c-mapa} pinta cada segmento del árbol según su nivel de profundidad respecto a la raíz del reloj.
+De acuerdo con la leyenda en la Figura \ref{fig:cts-c-leyenda}, el nivel 0 es la fuente del reloj y los niveles siguientes se alejan de la raíz hasta llegar a las hojas del árbol.
+Se observa que la mayoría de los segmentos se concentran en los niveles 4 y 5 (\num{2092} y \num{2235} segmentos, respectivamente), lo cual indica un árbol ligeramente profundo, con varias etapas de \textit{buffers} entre la raíz y los registros.
+Esto con el fin de alcanzar todas las celdas que requieren el reloj con un \textit{skew} bajo.
+
+\inciso{
+  Ejecute los demás comandos del script \texttt{cts.tcl}.
+  Revise los reportes generados y explique brevemente la información mostrada en cada uno.
+}
+\begin{lstlisting}[language=tcl]
+write_verilog "${LAB2_DIR}/results/${DESIGN}.cts.gate.v"
+
+report_qor > "${LAB2_DIR}/results/${DESIGN}.clock_qor.rpt"
+
+report_clock_timing -type skew > "${LAB2_DIR}/results/${DESIGN}.clock_skew.rpt"
+
+save_block -as ${DESIGN}_5_cts
+\end{lstlisting}
+
+El primero comando \texttt{write\_verilog} se encarga de guardar el netlist a nivel de compuertas del diseño con el árbol de reloj insertado.
+\texttt{report\_qor}, redirigido al archivo \texttt{fpu.clock\_qor.rpt}, genera el mismo tipo de reporte visto anteriormente, por cada \textit{path group} de cada escenario; es decir, para cada combinación se reportan niveles de lógica, longitud y \textit{slack} de la trayectoria crítica, y violaciones de \textit{setup}/\textit{hold} \cite{synopsys_icc2}.
+
+De los ocho bloques del reporte (dos escenarios por cuatro grupos de camino), tres de ellos presentan violaciones.
+El grupo \texttt{in2out\_default} tiene una violación de \textit{setup} en ambos escenarios (mismos valores en \texttt{func\_fast} y \texttt{func\_slow}), y el grupo \texttt{gclk} del escenario \texttt{func\_slow} tiene también una violación de \textit{hold}, mostrados a continuación.
+
+\begin{lstlisting}
+Scenario           'func_slow'
+Timing Path Group  '**in2out_default**'
+----------------------------------------
+Levels of Logic:                      3
+Critical Path Length:              1.03
+Critical Path Slack:              -0.03
+Critical Path Clk Period:          2.00
+Total Negative Slack:             -0.03
+No. of Violating Paths:               1
+Worst Hold Violation:              0.00
+Total Hold Violation:              0.00
+No. of Hold Violations:               0
+----------------------------------------
+
+Scenario           'func_slow'
+Timing Path Group  'gclk'
+----------------------------------------
+Levels of Logic:                     72
+Critical Path Length:              1.96
+Critical Path Slack:               0.00
+Critical Path Clk Period:          2.00
+Total Negative Slack:              0.00
+No. of Violating Paths:               0
+Worst Hold Violation:             -0.00
+Total Hold Violation:             -0.00
+No. of Hold Violations:               1
+----------------------------------------
+\end{lstlisting}
+
+\texttt{report\_clock\_timing -type skew}, redirigido a \texttt{fpu.clock\_skew.rpt}, reporta específicamente el \textit{skew} del reloj, para lo cual se obtiene la latencia de los pines de reloj más alejados entre sí en el \textit{corner} \texttt{slow} y el \textit{skew} entre ellos \cite{synopsys_icc2}.
+El \textit{skew} obtenido entre esos dos pines de reloj es de \SI{0.07}{ns}.
+
+\begin{lstlisting}
+  Clock Pin                                          Latency      Skew             Corner
+---------------------------------------------------------------------------------------------------
+  fpu_in/fpu_in_dp/i_inq_din_d1/q_reg[118]/CK           0.13              rp-+       slow
+  fpu_div/fpu_div_frac_dp/i_div_frac_in1/q_reg[49]/CK
+                                                        0.06      0.07    rp-+       slow
+\end{lstlisting}
+
+\texttt{save\_block} guarda el diseño en el \textit{checkpoint} \texttt{fpu\_5\_cts}, con lo que se cierra la etapa de CTS \cite{synopsys_icc2}.

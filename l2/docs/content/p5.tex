@@ -1,0 +1,263 @@
+% =============================================================================
+% p5.tex
+% Routing
+% =============================================================================
+
+\section{Routing}
+
+\inciso{
+  Ejecute los comandos del script \texttt{route.tcl} hasta la línea 10 (\texttt{route\_opt}).
+  Incluya un resumen sobre la función de los comandos ejecutados hasta el momento y una captura de pantalla del resultado.
+}
+\begin{lstlisting}[language=tcl]
+remove_ignored_layers -all
+set_ignored_layers \
+    -min_routing_layer  $MIN_ROUTING_LAYER \
+    -max_routing_layer  $MAX_ROUTING_LAYER
+
+route_opt
+\end{lstlisting}
+
+Primero, \texttt{remove\_ignored\_layers -all} elimina la restricción de capa ignorada que haya quedado.
+Después, \texttt{set\_ignored\_layers} establece las capas mínima y máxima de \textit{routing} permitidas para el diseño completo (\texttt{\$MIN\_ROUTING\_LAYER}/\texttt{\$MAX\_ROUTING\_LAYER}), lo que también determina qué capas se ignoran en el análisis de congestión y en la estimación de parásitos RC.
+
+Entonces, \texttt{route\_opt} realiza el \textit{routing} detallado completo del diseño y lo optimiza para temporización, violaciones eléctricas de DRC y área, incluyendo legalización y \textit{routing} incremental (ECO) sobre el resultado.
+Para este paso, la optimización de potencia no se ejecuta por defecto y requiere habilitarse explícitamente \cite{synopsys_icc2}.
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/5a1.png}
+    \caption{Vista completa del diseño.}
+    \label{fig:routing-a-vista-completa}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/5a2.png}
+    \caption{Vista detallada del \textit{routing}.}
+    \label{fig:routing-a-detalle}
+  \end{subfigure}
+  \caption{Resultado de \texttt{route\_opt}.}
+  \label{fig:routing-a-route-opt}
+\end{figure}
+
+La Figura \ref{fig:routing-a-vista-completa} muestra el chip completo post-\textit{routing} y la Figura \ref{fig:routing-a-detalle} muestra un acercamiento donde se distinguen las celdas individuales y los segmentos ruteados sobre las distintas capas de metal.
+
+\inciso{
+  Durante la ejecución de \texttt{route\_opt}, la herramienta imprime varias estadísticas.
+  Revíselas e incluya un resumen de lo ejecutado.
+}
+
+Al igual que \texttt{place\_opt} y \texttt{clock\_opt}, \texttt{route\_opt} imprime al final una tabla de QoR equivalente, resumida en la Tabla \ref{tab:routing-b-qor}.
+El \texttt{WNS} mejora un poco respecto a CTS y la violación de \textit{hold} que había aparecido tras CTS se eliminó, puesto que \texttt{route\_opt} optimiza considerando los parásitos extraídos del \textit{routing} en lugar de estimaciones.
+El área y el conteo de instancias quedan muy cercanos a los de CTS, debido a que esta etapa ajusta principalmente el \textit{routing} y no agrega una cantidad significativa de celdas nuevas.
+
+\begin{table}[htb]
+  \centering
+  \begin{tblr}{
+    colspec = {cccccccccc},
+    cell{1}{1} = {font=\bfseries},
+    cell{2}{1} = {font=\bfseries},
+  }
+    \toprule
+    Métrica & \texttt{WNS} (\si{ns}) & \texttt{TNS} (\si{ns}) & \texttt{NSV} & \texttt{WHV} (\si{ns}) & \texttt{THV} (\si{ns}) & \texttt{NHV} & Área (\si{\micro\meter\squared}) & \texttt{InstCnt} & \texttt{Leakage} (\si{pW}) \\
+    \midrule
+    Valor & \num{0.0254} & \num{0.0254} & 1 & 0 & 0 & 0 & \num{19721.50} & \num{40535} & \num{7428336.00} \\
+    \bottomrule
+  \end{tblr}
+  \caption{QoR final de diseño reportado por \texttt{route\_opt}.}
+  \label{tab:routing-b-qor}
+\end{table}
+
+\inciso{
+  Ejecute el comando \texttt{check\_routability}.
+  Incluya un resumen sobre la función del comando y explique lo impreso por el comando durante su ejecución.
+}
+\begin{lstlisting}[language=tcl]
+check_routability
+\end{lstlisting}
+
+Para este caso, \texttt{check\_routability} revisa el diseño para identificar problemas que degradan el rendimiento o la calidad del \textit{routing}, así como de \textit{sanity} checks sobre los datos de entrada \cite{synopsys_icc2}.
+En la ejecución se reportan únicamente advertencias, específicamente se detectaron dos circuitos abiertos y dos puertos sin colocar en las redes de potencia (relacionados a los pads virtuales del \textit{powerplan}), advertencias sobre celdas con múltiples pines secundarios de P/G, y \num{14} pines superpuestos junto con \num{153710} pines fuera del \textit{grid} de \textit{routing} (es decir, \textit{off-track}).
+El resto de las secciones del reporte no encuentran ninguna violación, lo cual confirma que el \textit{routing} generado es válido.
+
+\inciso{
+  Ejecute los comandos del script \texttt{route.tcl} hasta la línea 26 (\texttt{write\_verilog}).
+  Incluya un resumen sobre la función de los comandos de relleno (\textit{fillers}) ejecutados hasta este punto.
+}
+\begin{lstlisting}[language=tcl]
+save_block -as ${DESIGN}_6_routed
+
+set pnr_std_fillers "SAEDRVT14_FILL*"
+set std_fillers ""
+foreach filler $pnr_std_fillers { lappend std_fillers "*/${filler}" }
+create_stdcell_filler -lib_cell $std_fillers
+
+connect_pg_net -net $NDM_POWER_NET [get_pins -hierarchical "*/VDD"]
+connect_pg_net -net $NDM_GROUND_NET [get_pins -hierarchical "*/VSS"]
+
+write_verilog "${LAB2_DIR}/results/${DESIGN}.pnr.gate.v"
+\end{lstlisting}
+
+Después de guardar el diseño, el bucle \texttt{foreach} arma la lista de celdas de relleno de la librería (las que coinciden con \texttt{SAEDRVT14\_FILL*}) y \texttt{create\_stdcell\_filler} las agrega a los espacios vacíos de las filas de celdas estándar.
+Estas celdas no tienen función lógica, sino que completan físicamente las filas y continúan el \textit{N-well}/difusión para cumplir reglas de diseño.
+Como las celdas de relleno no quedaron conectadas automáticamente a la red de alimentación, los dos \texttt{connect\_pg\_net} vuelven a conectar todos los pines \texttt{VDD}/\texttt{VSS} del diseño \cite{synopsys_icc2}.
+\texttt{write\_verilog} exporta el netlist a nivel del compuertas con los fillers incluidos.
+
+\inciso{
+  Ejecute los comandos del script \texttt{route.tcl} hasta la línea 32 (\texttt{save\_block}).
+  Revise los reportes generados y explique brevemente la información mostrada en cada uno.
+}
+\begin{lstlisting}[language=tcl]
+report_utilization
+report_timing
+report_power
+
+save_block -as ${DESIGN}_7_finished
+\end{lstlisting}
+
+\texttt{report\_utilization} reporta qué fracción del área del \textit{core} está ocupada por celdas \cite{synopsys_icc2}.
+
+\begin{lstlisting}
+Utilization Ratio:                      0.3160
+Total Area:                             62393.0112
+Total Area of cells:                    19718.2620
+\end{lstlisting}
+
+El porcentaje de utilización es de \SI{31.6}{\percent}; es decir, \SI{19718.26}{\micro\meter\squared} de celdas sobre un área de \SI{62393.01}{\micro\meter\squared}.
+
+Luego, \texttt{report\_timing} vuelve a reportar la peor trayectoria del diseño \cite{synopsys_icc2}.
+
+\begin{lstlisting}
+  Startpoint: ctu_tst_scanmode (input port clocked by gclk)
+  Endpoint: so (output port clocked by gclk)
+  Mode: func
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path
+  ------------------------------------------------------------------------
+  clock gclk (rise edge)                           0.00      0.00
+  clock network delay (propagated)                 0.09      0.09
+  input external delay                             1.00      1.09 r
+  ctu_tst_scanmode (in)                            0.00      1.09 r
+  test_stub/U8/X (SAEDRVT14_ND2_6)                 0.00      1.10 f
+  test_stub/placectmTdsLR_1_2738/X (SAEDRVT14_AO21_1)
+                                                   0.01      1.11 f
+  test_stub/U5/X (SAEDRVT14_MUX2_1)                0.01      1.12 f
+  so (out)                                         0.00      1.12 f
+  data arrival time                                          1.12
+
+  clock gclk (rise edge)                           2.00      2.00
+  clock network delay (propagated)                 0.09      2.09
+  output external delay                           -1.00      1.09
+  data required time                                         1.09
+  ------------------------------------------------------------------------
+  data required time                                         1.09
+  data arrival time                                         -1.12
+  ------------------------------------------------------------------------
+  slack (VIOLATED)                                          -0.03
+\end{lstlisting}
+
+En esta etapa es una trayectoria distinta a la de \textit{placement}, pero con el mismo \textit{slack} de \SI{-0.03}{ns} (\texttt{VIOLATED}).
+Observe que el reloj se reporta como \texttt{propagated} en lugar de \texttt{ideal}, a diferencia del reporte de \textit{placement}.
+
+Posteriormente, \texttt{report\_power} reporta el consumo de potencia dinámica y estática del diseño \cite{synopsys_icc2}.
+
+\begin{lstlisting}
+  Cell Internal Power    = 8.23e+08 pW ( 56.2%)
+  Net Switching Power    = 6.42e+08 pW ( 43.8%)
+Total Dynamic Power      = 1.47e+09 pW (100.0%)
+
+Cell Leakage Power       = 7.43e+06 pW
+\end{lstlisting}
+
+La potencia dinámica total es de \SI{1.47}{\nano\watt} (\SI{56.2}{\percent} interna, \SI{43.8}{\percent} de conmutación) y la potencia de fuga es de \SI{7.43}{\micro\watt}.
+El reporte desglosa esta potencia por grupo de celdas, resumido en la Tabla \ref{tab:routing-d-power}.
+Destaca que la red de reloj ocupa el \SI{82.2}{\percent} de la potencia total.
+
+\begin{table}[htb]
+  \centering
+  \begin{tblr}{
+    colspec = {ccccc}
+  }
+    \toprule
+    Grupo & Interna (pW) & Conmutación (pW) & Fuga (pW) & Total (\%) \\
+    \midrule
+    \texttt{clock\_network} & $7.72 \times 10^{8}$ & $4.39 \times 10^{8}$ & $3.55 \times 10^{4}$ & 82.2 \\
+    \texttt{register}       & $2.62 \times 10^{7}$ & $2.16 \times 10^{7}$ & $2.78 \times 10^{6}$ & 3.4 \\
+    \texttt{sequential}     & $1.56 \times 10^{6}$ & $7.24 \times 10^{2}$ & $6.65 \times 10^{5}$ & 0.2 \\
+    \texttt{combinational}  & $2.37 \times 10^{7}$ & $1.81 \times 10^{8}$ & $3.95 \times 10^{6}$ & 14.2 \\
+    \bottomrule
+  \end{tblr}
+  \caption{Desglose de potencia por grupo reportado por \texttt{report\_power}.}
+  \label{tab:routing-d-power}
+\end{table}
+
+Tras generar los reportes, \texttt{save\_block} guarda el diseño final como \texttt{fpu\_7\_finished}.
+
+\inciso{
+  Ejecute el comando \texttt{report\_timing} para revisar el reporte de la peor trayectoria de temporización tras el \textit{routing}.
+  Construya además los comandos de \texttt{report\_timing} que le permitan obtener los reportes de las mismas trayectorias reportadas como peores de \textit{setup} y \textit{hold} en el laboratorio 1, y compare los reportes de esta etapa contra los obtenidos en dicho laboratorio.
+}
+\begin{lstlisting}[language=tcl]
+report_timing
+
+# SETUP
+report_timing -delay_type max \
+  -to [get_pins fpu_mul/i_m4stg_frac/out_dff/q_reg[97]/D]
+
+# HOLD
+report_timing -delay_type min \
+  -to [get_pins fpu_div/fpu_div_ctl/i_divs_cnt_lt_23/q_reg[0]/D]
+\end{lstlisting}
+
+Los pines usados corresponden a las mismas trayectorias de \textit{setup} y \textit{hold} del laboratorio 1 ya descritas en \textit{placement}.
+
+La trayectoria de \textit{setup} tenía un \textit{slack} de \SI{-0.38}{ns} (\texttt{VIOLATED}) en el laboratorio 1; tras el \textit{routing}, el mismo \textit{endpoint} parte de un \textit{startpoint} distinto (\texttt{fpu\_mul/i\_m4stg\_frac/a2sum\_dff/q\_reg[0]}), posiblemente como resultado de una reestructuración realizada por las optimizaciones de \textit{placement}/CTS/\textit{routing}.
+Con esto su \textit{slack} mejora a \SI{0.11}{ns} (\texttt{MET}), al contar ahora con los parasíticos extraídos del \textit{routing} y con el reloj propagado, se logra cerrar la violación que existía justo después de la síntesis.
+
+La trayectoria de \textit{hold} se mantiene en \texttt{MET} en ambas etapas, aunque el \textit{slack} se reduce ligeramente de \SI{0.03}{ns} a \SI{0.02}{ns}, debido a que el reloj propagado introduce un poco más de exigencia sobre esta trayectoria que el reloj ideal usado en etapas previas.
+
+\inciso{
+  Ejecute el comando \texttt{analyze\_power\_plan -nets \{VDD VSS\} -power\_budget 5} e incluya el valor máximo de caída de tensión para las redes de \texttt{VDD} y \texttt{VSS}.
+}
+\begin{lstlisting}[language=tcl]
+analyze_power_plan -nets {VDD VSS} -power_budget 5
+\end{lstlisting}
+
+\texttt{analyze\_power\_plan} realiza un análisis de la red de potencia para estimar la caída de tensión (\textit{IR Drop}) y electromigración sobre las redes especificadas, a partir de un presupuesto de potencia total (\texttt{-power\_budget}) que la herramienta distribuye entre las celdas según su área \cite{synopsys_icc2}.
+En este caso, para un presupuesto de \SI{5}{mW} repartido entre \texttt{VDD} y \texttt{VSS}, la caída de tensión máxima reportada es de \SI{0}{mV} para ambas redes.
+Esto se debe a que en el análisis la corriente de cada pad es de \SI{0}{mA}; sin corriente efectiva circulando por la malla, la caída de tensión calculada es nula.
+El profesor comentó esto y dijo que se podía dejar así pues era un problema al ejecutar el flujo.
+Además, hace falta configurar \texttt{set\_switching\_activity} antes de ejecutar este comando.
+
+\inciso{
+  Abra el mapa \textit{PNA Voltage Drop} e incluya el mapa de caída de tensión obtenido.
+}
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/5h_VDD.png}
+    \caption{Red \texttt{VDD}.}
+    \label{fig:routing-h-vdd}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/5h_VSS.png}
+    \caption{Red \texttt{VSS}.}
+    \label{fig:routing-h-vss}
+  \end{subfigure}
+  \caption{Mapa de IR Drop.}
+  \label{fig:routing-h-ir-drop}
+\end{figure}
+
+La leyenda de cada mapa muestra que en ambos casos, la totalidad de los nodos (\num{338} en \texttt{VDD} y \num{414} en \texttt{VSS}) se concentra en el primer rango (\SI{0}{mV}).
+Las Figuras \ref{fig:routing-h-vdd} y \ref{fig:routing-h-vss} muestran, respectivamente, el mapa de caída de tensión para las redes \texttt{VDD} y \texttt{VSS}.
+Ambas aparecen pintadas de forma uniforme con rojo a \SI{0}{mV}.
