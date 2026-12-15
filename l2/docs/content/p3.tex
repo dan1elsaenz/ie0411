@@ -1,0 +1,280 @@
+% =============================================================================
+% p3.tex
+% Placement
+% =============================================================================
+
+\section{Placement}
+
+\inciso{
+  Ejecute los comandos del script \texttt{placement.tcl} hasta la línea 10 (\texttt{place\_opt}).
+  Incluya un resumen sobre la función del comando \texttt{place\_opt} y una captura de pantalla del resultado.
+}
+\begin{lstlisting}[language=tcl]
+set_app_options -name time.disable_recovery_removal_checks -value false
+set_app_options -name time.disable_case_analysis -value false
+set_app_options -name place.coarse.continue_on_missing_scandef -value true
+set_app_options -name opt.common.user_instance_name_prefix -value place
+
+place_opt
+\end{lstlisting}
+
+Los \texttt{set\_app\_options} configuran opciones internas de la herramienta antes de hacer \textit{placement}.
+Posteriormente, \texttt{place\_opt} es el comando principal de esta etapa, que en una sola corrida hace lo siguiente: \cite{synopsys_icc2}
+
+\begin{enumerate}
+  \item Ubica todas las celdas estándar dentro del \textit{core}.
+  \item Optimiza el \textit{placement} para temporización, violaciones eléctricas (DRC), área, potencia y \textit{routability}.
+  \item Realiza un \textit{placement} incremental para mejorar aún más temporización y \textit{routability}.
+  \item Aplica una optimización final.
+  \item Legaliza el resultado, dejando todas las celdas alineadas al \textit{grid} de filas.
+\end{enumerate}
+
+La Figura \ref{fig:placement-a-place-opt} muestra el \textit{core} ocupado por las celdas estándar posicionadas y optimizadas, en comparación con la vista dispersa del \textit{placement} inicial del \textit{floorplan}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/3a.png}
+  \caption{Resultado de \texttt{place\_opt}.}
+  \label{fig:placement-a-place-opt}
+\end{figure}
+
+\inciso{
+  Durante la ejecución de \texttt{place\_opt}, la herramienta imprime varias estadísticas.
+  Revíselas e incluya un resumen de lo ejecutado.
+}
+
+\texttt{place\_opt} imprime una tabla de \textit{QoR} (\textit{Quality of Results}) por escenario y a nivel de diseño completo, cuyos valores finales se resumen en la Tabla \ref{tab:placement-b-qor} (no son todos los valores reportados).
+
+El \texttt{WNS} indica el \textit{slack} de la trayectoria de \textit{setup} más crítica del diseño, mientras que el \texttt{TNS} es la suma de los \textit{slacks} negativos de todas las trayectorias violadas; como \texttt{NSV} (\textit{Number of Setup Violations}) es 1, ambos valores coinciden, puesto que solo existe una trayectoria violada.
+No se reportan violaciones de \textit{hold}.
+
+El área y el conteo de instancias (incluyendo \textit{buffers} e inversores insertados durante la optimización) describen la ocupación física del \textit{core} y la potencia de fuga estima el consumo estático del diseño en este punto del flujo \cite{synopsys_icc2}.
+
+\begin{table}[htb]
+  \centering
+  \begin{tblr}{
+    colspec = {ccccccccc},
+    cell{1}{1} = {font=\bfseries},
+    cell{2}{1} = {font=\bfseries},
+  }
+    \toprule
+    Métrica & \texttt{WNS} (\si{ns}) & \texttt{TNS} (\si{ns}) & \texttt{NSV} & Área (\si{\micro\meter\squared}) & \texttt{InstCnt} & \texttt{BufCnt} & \texttt{InvCnt} & \texttt{Leakage} (\si{pW}) \\
+    \midrule
+    Valor & \num{0.0251} & \num{0.0251} & 1 & \num{19509.36} & \num{40225} & \num{799} & \num{5757} & \num{7546805.50} \\
+    \bottomrule
+  \end{tblr}
+  \caption{Resumen del QoR del diseño reportado por \texttt{place\_opt}.}
+  \label{tab:placement-b-qor}
+\end{table}
+
+\inciso{
+  Ejecute el comando \texttt{legalize\_placement}.
+  Incluya un resumen sobre la función del comando y explique lo impreso por el comando durante su ejecución.
+}
+\begin{lstlisting}[language=tcl]
+legalize_placement
+\end{lstlisting}
+
+\texttt{legalize\_placement} realiza el \textit{placement} detallado del diseño.
+Específicamente, toma el \textit{placement} aproximado de \texttt{place\_opt} y ajusta cada celda a una posición legal del \textit{grid} de filas (sin traslapes ni violaciones de orientación) \cite{synopsys_icc2}.
+
+\begin{lstlisting}
+number of cells:                  40225
+number of references:               182
+number of site rows:                416
+number of locations attempted:   942649
+number of locations failed:           0  (0.0%)
+
+Legality of references at locations:
+0 references had failures.
+
+Legality of references in rows:
+0 references had row failures.
+
+****************************************
+  Report : Cell Displacements
+****************************************
+
+number of cells aggregated:       40225 (439400 total sites)
+avg row height over cells:        0.600 um
+rms cell displacement:            0.000 um ( 0.00 row height)
+rms weighted cell displacement:   0.000 um ( 0.00 row height)
+max cell displacement:            0.000 um ( 0.00 row height)
+avg cell displacement:            0.000 um ( 0.00 row height)
+avg weighted cell displacement:   0.000 um ( 0.00 row height)
+number of cells moved:                0
+\end{lstlisting}
+
+Durante su ejecución, la herramienta reporta que procesó \num{40225} celdas del diseño sobre \num{416} filas de sitios, con \num{942649} ubicaciones evaluadas y ningún fallo de ubicación.
+El reporte de desplazamientos (\textit{Cell Displacements}) indica que el desplazamiento promedio, el \textit{rms} y el máximo son todos de \SI{0}{\micro\meter}; es decir, el \textit{placement} de \texttt{place\_opt} ya era legal y \texttt{legalize\_placement} solo confirma esa legalidad.
+
+\inciso{
+  Ejecute el comando \texttt{check\_legality}.
+  Incluya un resumen sobre la función del comando y explique lo impreso por el comando durante su ejecución.
+}
+\begin{lstlisting}[language=tcl]
+check_legality -verbose
+\end{lstlisting}
+
+Ahora, \texttt{check\_legality} verifica que el \textit{placement} actual cumpla todas las reglas de legalidad (traslapes, alineación, orientación, espaciado y de capas, entre otras), sin modificar el diseño \cite{synopsys_icc2}.
+Con \texttt{-verbose} se imprime el detalle de cada categoría revisada.
+
+\begin{lstlisting}
+****************************************
+  Report : Legality
+****************************************
+
+VIOLATIONS BY CATEGORY:
+   MOVABLE  APP-FIXED USER-FIXED  DESCRIPTION
+         0          0          0  Two objects overlap.
+         0          0          0  A cell violates a pnet.
+         0          0          0  A cell is illegal at a site.
+         0          0          0  A cell is not aligned with a site.
+         0          0          0  A cell has an illegal orientation.
+         0          0          0  A cell spacing rule is violated.
+         0          0          0  A layer rule is violated.
+         0          0          0  A cell is in the wrong region.
+         0          0          0  Two cells violate cts margins.
+         0          0          0  Two cells violate coloring.
+
+         0          0          0  TOTAL
+
+TOTAL 0 Violations.
+
+check_legality for block design fpu succeeded!
+\end{lstlisting}
+
+En este caso, el reporte \textit{Report: Legality} muestra cero violaciones en todas las categorías evaluadas (celdas traslapadas, mal alineadas, con orientación ilegal, con reglas de espaciado o de capa violadas, entre otras).
+Con esto se confirma que el diseño posicionado y legalizado en los incisos anteriores no presenta ninguna violación.
+
+\inciso{
+  En la interfaz gráfica, genere el mapa de densidad de celdas e incluya una captura de pantalla del mapa obtenido para su diseño.
+}
+
+La Figura \ref{fig:placement-e-mapa-densidad} muestra el mapa de densidad del \textit{core}.
+En este, cada celda del \textit{grid} se pinta según el porcentaje de área ocupada por celdas estándar dentro de ella, de acuerdo con la leyenda \ref{fig:placement-e-leyenda-densidad}; este es predominantemente verde, lo cual indica densidad alta y uniforme en la mayor parte del área, con algunas zonas en azul de menor densidad en los bordes.
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/3e1.png}
+    \caption{Mapa de densidad.}
+    \label{fig:placement-e-mapa-densidad}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/3e2.png}
+    \caption{Leyenda.}
+    \label{fig:placement-e-leyenda-densidad}
+  \end{subfigure}
+  \caption{Mapa de densidad de celdas.}
+  \label{fig:placement-e-densidad}
+\end{figure}
+
+\inciso{
+  Ejecute el comando \texttt{report\_timing} para revisar el reporte de la peor trayectoria de temporización tras el \textit{placement}.
+  Incluya el reporte obtenido.
+}
+\begin{lstlisting}[language=tcl]
+report_timing
+\end{lstlisting}
+
+\texttt{report\_timing} reporta por defecto la trayectoria con el peor \textit{slack} (más crítica) de todo el diseño, considerando todos los escenarios activos \cite{synopsys_icc2}.
+El reporte obtenido tras el \textit{placement} es el siguiente:
+
+\begin{lstlisting}
+  Startpoint: global_shift_enable (input port clocked by gclk)
+  Endpoint: so (output port clocked by gclk)
+  Mode: func
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path
+  ------------------------------------------------------------------------
+  clock gclk (rise edge)                           0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+  input external delay                             1.00      1.00 r
+  global_shift_enable (in)                         0.00      1.00 r
+  test_stub/placectmTdsLR_1_2548/X (SAEDRVT14_INV_S_12)
+                                                   0.00      1.00 f
+  cluster_header/I0/dbginit_repeater/syncff/i0/U1/X (SAEDRVT14_OR2_0P75)
+                                                   0.01      1.01 f
+  test_stub/U5/X (SAEDRVT14_MUX2_1)                0.01      1.03 f
+  so (out)                                         0.00      1.03 f
+  data arrival time                                          1.03
+
+  clock gclk (rise edge)                           2.00      2.00
+  clock network delay (ideal)                      0.00      2.00
+  output external delay                           -1.00      1.00
+  data required time                                         1.00
+  ------------------------------------------------------------------------
+  data required time                                         1.00
+  data arrival time                                         -1.03
+  ------------------------------------------------------------------------
+  slack (VIOLATED)                                          -0.03
+\end{lstlisting}
+
+La trayectoria más crítica va desde el puerto de entrada \texttt{global\_shift\_enable} hasta el puerto de salida \texttt{so}, pasando por tres celdas combinacionales.
+El \textit{slack} es de \SI{-0.03}{ns} (\texttt{VIOLATED}) y observe que es del mismo orden que el \texttt{WNS} de \SI{0.0251}{ns} reportado por \texttt{place\_opt}, lo cual es consistente puesto que ambos corresponden a la peor violación de \textit{setup} del diseño.
+
+\inciso{
+  Ejecute el comando \texttt{change\_selection [get\_timing\_paths -nworst 1]} y haga zoom para visualizar la selección.
+  Incluya una captura de pantalla donde se visualicen todas las partes del camino.
+}
+\begin{lstlisting}[language=tcl]
+change_selection [get_timing_paths -nworst 1]
+\end{lstlisting}
+
+El comando \texttt{get\_timing\_paths} construye una colección de trayectorias de temporización (en este caso, la peor por \texttt{-nworst 1}) para su uso en otros comandos.
+\texttt{change\_selection} toma esa colección y la selecciona dentro de la interfaz gráfica, lo que resalta visualmente en el \textit{layout} \cite{synopsys_icc2}.
+La Figura \ref{fig:placement-g-peor-trayectoria} muestra los segmentos que conectan las celdas de la trayectoria crítica reportada.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/3g.png}
+  \caption{Visualización de la peor trayectoria de temporización.}
+  \label{fig:placement-g-peor-trayectoria}
+\end{figure}
+
+\inciso{
+  Revise las entradas de manual de los comandos \texttt{change\_selection} y \texttt{get\_timing\_paths}, y construya los comandos que le permitan visualizar las mismas trayectorias reportadas como peores de \textit{setup} y \textit{hold} en el laboratorio 1.
+  Incluya los comandos construidos y la captura de pantalla de la visualización.
+}
+\begin{lstlisting}[language=tcl]
+# SETUP
+change_selection [get_timing_paths -delay_type max \
+  -to [get_pins fpu_mul/i_m4stg_frac/out_dff/q_reg[97]/D]]
+
+# HOLD
+change_selection [get_timing_paths -delay_type min \
+  -to [get_pins fpu_div/fpu_div_ctl/i_divs_cnt_lt_23/q_reg[0]/D]]
+\end{lstlisting}
+
+Para reconstruir las mismas trayectorias del laboratorio 1 se usa \texttt{get\_timing\_paths} con \texttt{-to}, que especifica la búsqueda al pin final reportado y \texttt{-delay\_type} para distinguir si se busca la trayectoria de \texttt{max} o de \texttt{min} \cite{synopsys_icc2}.
+Cada colección resultante se pasa a \texttt{change\_selection} para resaltarla en el \textit{layout}.
+
+Los pines usados corresponden a las dos peores trayectorias del laboratorio 1: la de \textit{setup}, con \textit{startpoint} \texttt{fpu\_mul/i\_m4stg\_frac/co31\_dff/q\_reg[0]} y \textit{endpoint} \texttt{fpu\_mul/i\_m4stg\_frac/out\_dff/q\_reg[97]/D}; y la de \textit{hold}, que es un camino que empieza y termina en el mismo registro, (realimentado a través de una compuerta combinacional) denotado como \texttt{fpu\_div/fpu\_div\_ctl/i\_divs\_cnt\_lt\_23/q\_reg[0]}.
+La Figura \ref{fig:placement-h-trayectorias} muestra ambas trayectorias ya posicionadas físicamente.
+
+\begin{figure}[htb]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/3h1.png}
+    \caption{Trayectoria de \textit{setup}.}
+    \label{fig:placement-h-trayectoria-setup}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/3h2.png}
+    \caption{Trayectoria de \textit{hold}.}
+    \label{fig:placement-h-trayectoria-hold}
+  \end{subfigure}
+  \caption{Visualización de las trayectorias de \textit{setup} y \textit{hold} del laboratorio 1.}
+  \label{fig:placement-h-trayectorias}
+\end{figure}
