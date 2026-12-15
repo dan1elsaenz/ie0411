@@ -1,0 +1,39 @@
+% =============================================================================
+% recuperacion.tex
+% =============================================================================
+
+\begin{tikzpicture}[
+    x=1.0cm, y=1.25cm,
+    nodo/.style={circle, minimum size=0.6cm, inner sep=0pt, font=\small, line width=0.8pt},
+    medio/.style={nodo, draw=black!75, fill=black!75, text=white},
+    inicio/.style={nodo, draw=AzulUCR, fill=white, text=AzulUCR},
+    fin/.style={nodo, draw=black!75, fill=white},
+    entrada/.style={draw, rounded corners=2pt, minimum width=0.9cm, minimum height=0.55cm, inner sep=1pt, font=\scriptsize, line width=0.8pt},
+    suf/.style={AzulUCR!70!black, line width=1.2pt, arrows={-Latex[length=2mm, width=1.5mm]}},
+    dev/.style={red!70!black, line width=1.2pt, arrows={-Latex[length=2mm, width=1.5mm]}},
+  ]
+  % Camino inicial (nivel 0): camino más corto desde C
+  \node[entrada, draw=AzulUCR] (p) at (-1.55, 1) {$e_{\varnothing C}$};
+  \node[inicio] (c0) at (0, 1) {C};
+  \node[medio] (f) at (1.5, 1) {F};
+  \node[fin] (k0) at (3, 1) {K};
+  \draw[suf] (c0) -- (f);
+  \draw[suf] (f) -- (k0);
+
+  % Camino recuperado (nivel 1)
+  \node[entrada] (h) at (-1.55, 0) {$e_{CE}$};
+  \node[inicio] (c1) at (0, 0) {C};
+  \node[medio] (e) at (1, 0) {E};
+  \node[medio] (hh) at (2, 0) {H};
+  \node[fin] (k1) at (3, 0) {K};
+  \draw[dev] (c1) -- (e);
+  \draw[suf] (e) -- (hh);
+  \draw[suf] (hh) -- (k1);
+
+  % Relación parent
+  \draw[->, dashed, black!70] (h.north) -- node[left, font=\tiny] {\texttt{parent}} (p.south);
+
+  % Títulos de fila
+  \node[font=\scriptsize, anchor=south west] at (-0.35, 1.35) {Camino más corto desde $C$};
+  \node[font=\scriptsize, anchor=south west] at (-0.35, 0.38) {Resultado};
+\end{tikzpicture}

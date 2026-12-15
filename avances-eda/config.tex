@@ -1,0 +1,45 @@
+% =============================================================================
+% config.tex
+% =============================================================================
+
+
+% Rombos para el diagrama de flujo
+\usetikzlibrary{shapes.geometric}
+
+% Leyendas centradas
+\setbeamertemplate{caption}{%
+  \centering
+  {%
+    \usebeamercolor[fg]{caption name}%
+    \usebeamerfont*{caption name}%
+    \insertcaptionname
+    \usebeamertemplate{caption label separator}%
+  }%
+  \insertcaption\par
+}
+\setbeamerfont{caption}{size=\scriptsize}
+
+% Mapa del flujo del algoritmo
+\newcommand{\mapa}[2][0]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south, yshift=0.35cm] at (current page.south) {%
+      \begin{tikzpicture}[scale=0.85, transform shape,
+          paso/.style={rounded corners=2pt, minimum width=2.4cm, minimum height=0.5cm,
+                       font=\scriptsize, inner sep=2pt},
+        ]
+        \foreach \i/\txt in {1/Bosque, 2/Look-ahead, 3/Expansión, 4/Compresión, 5/Recuperación} {
+          \pgfmathtruncatemacro{\act}{(\i==#2 || \i==#1) ? 1 : 0}
+          \ifnum\act=1
+            \node[paso, fill=AzulUCR, text=white] (n\i) at (2.7*\i, 0) {\txt};
+          \else
+            \node[paso, fill=gray!15, text=black!60] (n\i) at (2.7*\i, 0) {\txt};
+          \fi
+        }
+        \foreach \i in {1,...,4} {
+          \pgfmathtruncatemacro{\j}{\i+1}
+          \draw[->, black!50] (n\i) -- (n\j);
+        }
+      \end{tikzpicture}%
+    };
+  \end{tikzpicture}%
+}

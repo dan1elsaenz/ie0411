@@ -1,0 +1,36 @@
+% =============================================================================
+% flujo.tex
+% =============================================================================
+
+\begin{tikzpicture}[
+    font=\small,
+    gpu/.style={draw=AzulUCR, fill=AzulUCR, text=white, text width=2.85cm, align=center,
+                minimum width=3.1cm, minimum height=0.9cm, inner sep=2pt},
+    cpu/.style={draw=AzulUCR, fill=white, text=black, text width=2.85cm, align=center,
+                minimum width=3.1cm, minimum height=0.9cm, inner sep=2pt},
+    flecha/.style={->, thick, AzulUCR},
+  ]
+  % Fila superior
+  \node[gpu] (bosque) at (0, 0) {Bosque de caminos más cortos};
+  \node[gpu] (look) at (3.4, 0) {Look-ahead de niveles};
+  \node[gpu] (exp) at (6.8, 0) {Expansión entre niveles};
+  \node[cpu] (comp) at (10.2, 0) {Compresión intra-nivel};
+  % Decisión y ciclo
+  \node[cpu, diamond, aspect=2.4, inner sep=0pt, text width=2.0cm, minimum width=3.0cm, minimum height=1.3cm] (dec) at (10.2, -1.9) {MDL alcanzado};
+  \node[cpu, text width=1.9cm, minimum width=2.1cm] (inc) at (5.8, -1.9) {Incrementar nivel};
+  \node[cpu] (rec) at (10.2, -3.8) {Recuperación de caminos};
+
+  \draw[flecha] (bosque) -- (look);
+  \draw[flecha] (look) -- (exp);
+  \draw[flecha] (exp) -- (comp);
+  \draw[flecha] (comp) -- (dec);
+  \draw[flecha] (dec) -- node[right] {Sí} (rec);
+  \draw[flecha] (dec) -- node[above, pos=0.5] {No} (inc);
+  \draw[flecha] (inc.west) -| (look.south);
+
+  % Leyenda
+  \draw[draw=AzulUCR, fill=AzulUCR] (-1.45, -3.1) rectangle ++(0.5, 0.3);
+  \node[anchor=west] at (-0.85, -2.95) {GPU};
+  \draw[draw=AzulUCR, fill=white] (-1.45, -3.6) rectangle ++(0.5, 0.3);
+  \node[anchor=west] at (-0.85, -3.45) {CPU};
+\end{tikzpicture}
