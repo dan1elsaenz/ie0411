@@ -7,23 +7,11 @@ Eléctrica, Universidad de Costa Rica
 > - **Profesor:** Erick Carvajal Barboza, PhD.
 > - **Ciclo:** II–2026
 
-## Descripción
-
-Curso teórico/práctico sobre el flujo de diseño de circuitos integrados
-digitales: síntesis lógica, análisis estático de temporización (STA), diseño
-físico (floorplanning, placement, CTS, routing) y verificación, usando
-herramientas de nivel industrial de Synopsys (Design Compiler, IC Compiler II).
-
-## Estructura del repositorio
-
-| Carpeta                      | Contenido                                       |
-| ---------------------------- | ----------------------------------------------- |
-| [`t0`](t0)                   | Propuesta de artículo de investigación          |
-| [`t1`](t1)                   | Tarea 1 — Exploración de una librería de celdas |
-| [`t2`](t2)                   | Tarea 2 — Algoritmo de Quine-McCluskey          |
-| [`l1`](l1)                   | Laboratorio 1 — Síntesis lógica                 |
-| [`l2`](l2)                   | Laboratorio 2 — Diseño físico                   |
-| [`avances-eda`](avances-eda) | Avances en EDA — Presentación                   |
+> [!NOTE]
+> Curso teórico/práctico sobre el flujo de diseño de circuitos integrados
+> digitales: síntesis lógica, análisis estático de temporización (STA) y diseño
+> físico (floorplanning, placement, CTS, routing), usando herramientas de nivel
+> industrial de Synopsys (Design Compiler, IC Compiler II).
 
 ## Entregas
 
