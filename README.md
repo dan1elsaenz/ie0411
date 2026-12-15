@@ -1,6 +1,7 @@
 # IE0411 — Diseño VLSI
 
-Repositorio para el curso IE0411: Diseño VLSI de la Escuela de Ingeniería Eléctrica, Universidad de Costa Rica.
+Repositorio para el curso IE0411: Diseño VLSI de la Escuela de Ingeniería
+Eléctrica, Universidad de Costa Rica
 
 > - **Estudiante:** Daniel Sáenz Obando
 > - **Profesor:** Erick Carvajal Barboza, PhD.
@@ -8,31 +9,41 @@ Repositorio para el curso IE0411: Diseño VLSI de la Escuela de Ingeniería Elé
 
 ## Descripción
 
-Curso teórico/práctico sobre el flujo de diseño de circuitos integrados digitales: síntesis lógica, análisis estático de temporización (STA), diseño físico (floorplanning, placement, CTS, routing) y verificación, usando herramientas de nivel industrial de Synopsys (Design Compiler, IC Compiler II).
+Curso teórico/práctico sobre el flujo de diseño de circuitos integrados
+digitales: síntesis lógica, análisis estático de temporización (STA), diseño
+físico (floorplanning, placement, CTS, routing) y verificación, usando
+herramientas de nivel industrial de Synopsys (Design Compiler, IC Compiler II).
 
 ## Estructura del repositorio
 
-| Carpeta    | Contenido                                       |
-| ---------- | ----------------------------------------------- |
-| [`t0`](t0) | Propuesta de artículo de investigación          |
-| [`t1`](t1) | Tarea 1 — Exploración de una librería de celdas |
-| [`t2`](t2) | Tarea 2 — Algoritmo de Quine-McCluskey          |
-| [`l1`](l1) | Laboratorio 1 — Síntesis lógica                 |
-| [`l2`](l2) | Laboratorio 2 — Diseño físico                   |
+| Carpeta                      | Contenido                                       |
+| ---------------------------- | ----------------------------------------------- |
+| [`t0`](t0)                   | Propuesta de artículo de investigación          |
+| [`t1`](t1)                   | Tarea 1 — Exploración de una librería de celdas |
+| [`t2`](t2)                   | Tarea 2 — Algoritmo de Quine-McCluskey          |
+| [`l1`](l1)                   | Laboratorio 1 — Síntesis lógica                 |
+| [`l2`](l2)                   | Laboratorio 2 — Diseño físico                   |
+| [`avances-eda`](avances-eda) | Avances en EDA — Presentación                   |
 
 ## Entregas
 
 ### [`t0`](t0) — Propuesta de artículo de investigación
 
-- **Descripción:** Revisión y propuesta de artículo de investigación a partir de tres _papers_ sobre análisis de timing (STA).
+- **Descripción:** Revisión y propuesta de artículo de investigación a partir
+  de tres _papers_ sobre análisis de timing (STA).
 
 ### [`t1`](t1) — Tarea 1: Exploración de una librería de celdas
 
-- **Descripción:** Análisis de las celdas `a311o` y `fa` de la librería estándar `sky130_fd_sc_hd` (SkyWater 130nm), a partir de sus archivos LEF, LIB (caracterización eléctrica y CCS Noise), GDS (layout) y techlef.
+- **Descripción:** Análisis de las celdas `a311o` y `fa` de la librería
+  estándar `sky130_fd_sc_hd` (SkyWater 130nm), a partir de sus archivos LEF,
+  LIB (caracterización eléctrica y CCS Noise), GDS (layout) y techlef.
 
 ### [`t2`](t2) — Tarea 2: Algoritmo de Quine-McCluskey
 
-- **Descripción:** Programa en Python que implementa el algoritmo de Quine-McCluskey para simplificar una función booleana (N < 6) a forma suma de productos (SOP), a partir de la lista de mintérminos y de condiciones no importa leídas desde un archivo de texto.
+- **Descripción:** Programa en Python que implementa el algoritmo de
+  Quine-McCluskey para simplificar una función booleana (N < 6) a forma suma de
+  productos (SOP), a partir de la lista de mintérminos y de condiciones no
+  importa leídas desde un archivo de texto.
 - **Uso:**
 
 ```bash
@@ -41,13 +52,24 @@ python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
 
 ### [`l1`](l1) — Laboratorio 1: Síntesis lógica
 
-- **Descripción:** Síntesis lógica de una unidad de punto flotante con Synopsys Design Compiler con la librería `saed14rvt_tt0p8v25c`. Incluye análisis de área, timing y potencia antes y después de la compilación.
+- **Descripción:** Síntesis lógica de una unidad de punto flotante con Synopsys
+  Design Compiler con la librería `saed14rvt_tt0p8v25c`. Incluye análisis de
+  área, timing y potencia antes y después de la compilación.
 - **Herramientas:** Synopsys Design Compiler.
 
 ### [`l2`](l2) — Laboratorio 2: Diseño físico
 
-- **Descripción:** Diseño físico de la unidad de punto flotante (floorplan, power plan, placement, CTS y routing), a partir del netlist sintetizado en el laboratorio 1. Se realizó un análisis de temporización, congestión, reloj y IR Drop.
+- **Descripción:** Diseño físico de la unidad de punto flotante (floorplan,
+  power plan, placement, CTS y routing), a partir del netlist sintetizado en el
+  laboratorio 1. Se realizó un análisis de temporización, congestión, reloj y
+  IR Drop.
 - **Herramientas:** Synopsys IC Compiler II.
+
+### [`avances-eda`](avances-eda) — Avances en EDA
+
+- **Descripción:** Presentación sobre el artículo _GPU-accelerated Path-based
+  Timing Analysis_ (Guo, Huang, Lin y Wong, DAC 2021), que acelera en GPU el
+  análisis de timing basado en caminos (PBA).
 
 ## Licencia
 
