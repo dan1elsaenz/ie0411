@@ -1,7 +1,7 @@
 # IE0411 — Diseño VLSI
 
 Repositorio para el curso IE0411: Diseño VLSI de la Escuela de Ingeniería
-Eléctrica, Universidad de Costa Rica
+Eléctrica, Universidad de Costa Rica.
 
 > - **Estudiante:** Daniel Sáenz Obando
 > - **Profesor:** Erick Carvajal Barboza, PhD.
@@ -15,18 +15,18 @@ Eléctrica, Universidad de Costa Rica
 
 ## Entregas
 
-### [`t0`](t0) — Propuesta de artículo de investigación
+### [`t0`](tareas/t0) — Propuesta de artículo de investigación
 
 - **Descripción:** Revisión y propuesta de artículo de investigación a partir
   de tres _papers_ sobre análisis de timing (STA).
 
-### [`t1`](t1) — Tarea 1: Exploración de una librería de celdas
+### [`t1`](tareas/t1) — Tarea 1: Exploración de una librería de celdas
 
 - **Descripción:** Análisis de las celdas `a311o` y `fa` de la librería
   estándar `sky130_fd_sc_hd` (SkyWater 130nm), a partir de sus archivos LEF,
   LIB (caracterización eléctrica y CCS Noise), GDS (layout) y techlef.
 
-### [`t2`](t2) — Tarea 2: Algoritmo de Quine-McCluskey
+### [`t2`](tareas/t2) — Tarea 2: Algoritmo de Quine-McCluskey
 
 - **Descripción:** Programa en Python que implementa el algoritmo de
   Quine-McCluskey para simplificar una función booleana (N < 6) a forma suma de
@@ -35,17 +35,17 @@ Eléctrica, Universidad de Costa Rica
 - **Uso:**
 
 ```bash
-python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
+python3 tareas/t2/Quine_McCluskey_C37099.py <archivo_entrada>
 ```
 
-### [`l1`](l1) — Laboratorio 1: Síntesis lógica
+### [`l1`](labs/l1) — Laboratorio 1: Síntesis lógica
 
 - **Descripción:** Síntesis lógica de una unidad de punto flotante con Synopsys
   Design Compiler con la librería `saed14rvt_tt0p8v25c`. Incluye análisis de
   área, timing y potencia antes y después de la compilación.
 - **Herramientas:** Synopsys Design Compiler.
 
-### [`l2`](l2) — Laboratorio 2: Diseño físico
+### [`l2`](labs/l2) — Laboratorio 2: Diseño físico
 
 - **Descripción:** Diseño físico de la unidad de punto flotante (floorplan,
   power plan, placement, CTS y routing), a partir del netlist sintetizado en el
@@ -59,7 +59,7 @@ python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
   Timing Analysis_ (Guo, Huang, Lin y Wong, DAC 2021), que acelera en GPU el
   análisis de timing basado en caminos (PBA).
 
-### [`asic`](asic) — Proyecto: Implementación física de un ASIC
+### [`asic`](https://github.com/dan1elsaenz/ie0411-asic) — Proyecto: Implementación física de un ASIC
 
 - **Descripción:** Síntesis lógica e implementación física de un sistema con
   dos procesadores ARM Cortex-M0 y ocho macros SRAM, con una biblioteca SAED de
@@ -68,7 +68,7 @@ python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
   utilización y enrutamiento.
 - **Herramientas:** Synopsys Design Compiler y Synopsys IC Compiler II.
 
-### [`fpga-placement`](fpga-placement) — Proyecto: Placement en una FPGA
+### [`fpga-placement`](https://github.com/dan1elsaenz/ie0411-fpga-placement) — Proyecto: Placement en una FPGA
 
 - **Descripción:** Programa en C++ que coloca las celdas de un circuito en los
   sitios de una FPGA con _simulated annealing_ al estilo de VPR, minimizando el
