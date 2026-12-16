@@ -58,3 +58,20 @@ python3 t2/Quine_McCluskey_C37099.py <archivo_entrada>
 - **Descripción:** Presentación sobre el artículo _GPU-accelerated Path-based
   Timing Analysis_ (Guo, Huang, Lin y Wong, DAC 2021), que acelera en GPU el
   análisis de timing basado en caminos (PBA).
+
+### [`asic`](asic) — Proyecto: Implementación física de un ASIC
+
+- **Descripción:** Síntesis lógica e implementación física de un sistema con
+  dos procesadores ARM Cortex-M0 y ocho macros SRAM, con una biblioteca SAED de
+  5 nm. Se optimizó el período de reloj y, como segundo criterio, el área,
+  cumpliendo con los requisitos de temporización, potencia, IR Drop,
+  utilización y enrutamiento.
+- **Herramientas:** Synopsys Design Compiler y Synopsys IC Compiler II.
+
+### [`fpga-placement`](fpga-placement) — Proyecto: Placement en una FPGA
+
+- **Descripción:** Programa en C++ que coloca las celdas de un circuito en los
+  sitios de una FPGA con _simulated annealing_ al estilo de VPR, minimizando el
+  HPWL (_half-perimeter wirelength_) y manteniendo el placement legal en todo
+  momento.
+- **Herramientas:** C++11, CMake y Docker (para el evaluador).

@@ -1,0 +1,6 @@
+[submodule "asic"]
+	path = asic
+	url = ../ie0411-asic.git
+[submodule "fpga-placement"]
+	path = fpga-placement
+	url = ../ie0411-fpga-placement.git
